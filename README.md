@@ -88,23 +88,35 @@ The desktop player relies on AutoWatch for on-demand local playback. The 186-sec
 - WebGL2, Bloom and ACES-style tone mapping target 60 FPS. Standard body presets span 120,000–300,000 particles. Crown uses 62,000. Performance varies by device.
 - Rendering pauses while hidden or after 5.5 seconds without input or a running task. Input, focus and task activity wake it. The two-minute black hole has its own timer. Only Omni displays the upper-right nebula after 60 seconds of continuous task activity. The rest of the scene settles until the task ends. Leaving Omni clears the effect immediately. Single-body views keep moving, including the original single arc in Crown. Host controls remain usable.
 
-## 署名与灵感借物表 · Credits and inspirations
+## 署名与致谢 · Credits & acknowledgements
 
-**自然科学院 · 深空架构研究所（ANS · DSAI）**  
-**共创 / Co-creators**　SCNet-max · H.N · Gemini · Antigravity · ChatGPT / Codex
+**自然科学院 · 深空架构研究所 (ANS · DSAI)** ｜ SCNet-max · H.N · Gemini · Antigravity · ChatGPT / Codex
 
 **使用模型 / Models**　GPT · SCNET · Gemini
 
-| 来源 / Source | 灵感或素材 / Contribution |
+### 设计与交互灵感 · Design and interaction
+
+| 作品与作者 / Work and creator | 启发 / Inspiration |
 | --- | --- |
-| [Obsidian Prism · RMvdesi](https://github.com/RMvdesi/obsidian-prism) · [泷MvI-ng](https://b23.tv/kgLNJwn) | 光学界面、休眠、棘轮交互及离线演示思路 / Optical UI, idle rendering, dial interaction and offline staging |
-| [Yasir · @yasirahmadnoori](https://x.com/yasirahmadnoori) | 宇宙色板 / Low Orbit, Pleiades, Orion Nebula, Andromeda |
-| [Ercan · @ercankeskinx](https://x.com/ercankeskinx) | Sky Gradient Palettes、渐变与刻度排版 / Gradients and scale typography |
-| [Levi 卧云 · @Leviwoyun](https://x.com/Leviwoyun) · gif-factory | AI 工作流与开源展示 / Creative workflow and project presentation |
-| [百草净华NXD · 黑洞 v3 版](https://www.bilibili.com/video/BV1ozYX6wE64/) · [XboxNahida / ghostty-blackhole-main](https://github.com/XboxNahida/ghostty-blackhole-main) | 引力透镜与漫游黑洞 / Lensing and wandering black hole |
-| 时代丶先驱者 | 倾斜窗口、指示线与章节时间轴 / Window composition, callouts and timeline |
-| [Gravity Journey](https://gravity-journey-d8frjj7e4075568c-1486766805.tcloudbaseapp.com/) | 光圈揭幕、时空界面 / Aperture reveal and space-time HUD |
-| [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0) | 六瓣结矢量路径来源，按源码标注 / Source credited in the code for the OpenAI mark |
+| [Obsidian Prism · RMvdesi](https://github.com/RMvdesi/obsidian-prism) · [泷MvI-ng](https://b23.tv/kgLNJwn) | WebGL2 光学界面、空闲休眠、明暗色板、棘轮滑块与遥测。离线舞台、扫光、拉焦和弧形多窗也受其启发。 / Optical UI, idle rendering, palettes, controls, telemetry and offline cinematography. |
+| 宇宙尺度深空色卡 · [Yasir @yasirahmadnoori](https://x.com/yasirahmadnoori) | 从近地轨道到仙女座的尺度纵深与星云色彩。 / Low Orbit, Pleiades, Orion Nebula and Andromeda. |
+| Sky Gradient Palettes · [Ercan @ercankeskinx](https://x.com/ercankeskinx) | 竖向渐变色卡、百分比标尺、HEX 色标与色块排列。 / Vertical gradients, scales, hex stops and swatches. |
+| [gif-factory · Levi 卧云](https://woyun.me) · [@Leviwoyun](https://x.com/Leviwoyun) | AI 辅助创作流程与开源作品展示。 / AI-assisted workflows and open-source presentation. |
+| [《黑洞v3版》· 百草净华NXD](https://www.bilibili.com/video/BV1ozYX6wE64/) | 史瓦西黑洞的光影、引力透镜与吸积盘。 / Black hole lighting, gravitational lensing and accretion disks. |
+| [Ghostty Blackhole · XboxNahida](https://github.com/XboxNahida/ghostty-blackhole-main) | 闲置时浮现、也能手动召唤的漫游黑洞。 / Idle and manual triggers for a wandering black hole. |
+| 《星雾重构实机演示》· 时代丶先驱者（B 站 / Bilibili） | 32∶68 留白与倾斜桌面、章节胶囊、细线标记、时间码和侧栏徽标。 / Desktop framing, chapter cues, callouts, timecode and sidebar emblem. |
+| [Gravity Journey](https://gravity-journey-d8frjj7e4075568c-1486766805.tcloudbaseapp.com/) | 光圈揭幕、天体轨迹、括号式仪表标记和 WebGL 降级思路。 / Aperture reveal, orbital curves, instrument markers and WebGL fallbacks. |
+
+### 科学、技术与交互参考 · Science, technology and interaction
+
+- **宿主与协议 / Host and protocol**　OpenAI ChatGPT / Codex Desktop。Mirage 通过本机 Chrome DevTools Protocol（`127.0.0.1:9222`）挂载界面，不改动安装文件。 / Mirage attaches at runtime over local CDP and leaves the installed app untouched.
+- **天体与轨道 / Celestial references**　JWST 深空影像中的电离星云色彩、M31 仙女座星系的旋涡结构，以及 Moore 与 Chenciner–Montgomery 研究的三体「8 字形」周期轨道。 / JWST nebula palettes, the spiral structure of M31 and the figure-eight three-body choreography studied by Moore and Chenciner–Montgomery.
+- **桌面交互 / Desktop interaction**　Raycast 的分层命令面板启发了独立预览页的二级菜单。visionOS 的空间层次启发了三层景深。 / Raycast inspired the preview’s nested commands, and visionOS inspired the three depth planes.
+- **光学与动效 / Optics and motion**　《UI 设计 5.0 / 7.0》中的液态玻璃 RGB 色散（`1.12 / 1.00 / 0.88`）、长虹压纹扫光、三次贝塞尔光流与 153 颗磁力微点向量场。 / Glass dispersion, fluted highlights, cubic Bézier light paths and a 153-point vector field. 这些数字描述的是参考设计。 / The figures describe the reference designs.
+
+### 图形来源 · Graphic source
+
+[Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0) · OpenAI 六瓣结的矢量路径，详见源码中的标注。 / Vector path for the OpenAI mark, also credited in the source.
 
 本仓库仅含内置影片《来时路 · 历史回声》，不含宣传片。The only video bundled here is The Way We Came · Echoes.
 
