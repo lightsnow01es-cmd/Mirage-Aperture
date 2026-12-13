@@ -1,0 +1,117 @@
+# Mirage · Aperture 隙光
+
+**v1.8.27**　·　自然科学院 · 深空架构研究所　·　ANS · DSAI
+
+*A Gift to ChatGPT & Codex*
+
+## 交给 Codex / AI 一键安装 · Install with an assistant
+
+复制下面这段给本机的 Codex。先解压项目，保留目录结构。
+
+> 在当前 Mirage 目录核对 README、Node.js 和本机 Windows 版 Codex。不要关闭、强杀或重启当前宿主，不要改安装文件。若本机 Codex 已在 127.0.0.1:9222 提供调试接口，核实端口属于它后运行 `node inject.js --on` 和 `node inject.js --verify`，确认画布、样式和宿主皮肤均已挂载。若 Codex 尚未启动，使用 `Start-Codex-Mirage.bat` 启动后验证。若正在运行但没有调试端口，请保留当前工作，告诉我怎样在下次冷启动时启用。默认不添加开机自启。
+
+> In this extracted Mirage folder, check Node.js and the Windows Codex desktop app. Leave running sessions and installed files untouched. If Codex owns the local debugging endpoint at 127.0.0.1:9222, run `node inject.js --on` followed by `node inject.js --verify`. Confirm that the canvas, styles and host skin are present. If Codex is closed, use `Start-Codex-Mirage.bat` and verify. If it is running without the endpoint, explain how to enable Mirage at the next cold start. Do not enable automatic startup by default.
+
+## 运行与还原 · Run and revert
+
+Windows 桌面接入需要 Node.js 和支持 WebGL2 的图形环境。开发机使用 Node.js 24。天体与控件由本地代码绘制，无需下载外部素材。独立预览可直接打开 [index.html](index.html)，无需调试端口。
+
+The desktop integration uses Windows, Node.js and WebGL2. The development machine runs Node.js 24. Visuals render locally. Open [index.html](index.html) for the offline stage without attaching to a host.
+
+| 入口 / Entry | 用途 / Purpose |
+| --- | --- |
+| `Start-Codex-Mirage.bat` | 适合在 Codex 完全退出后双击。Start a fresh Codex session with Mirage. |
+| `node inject.js --on` | 手动挂载或热更新，成功后解除暂停。Apply, reload or resume. |
+| `node inject.js --verify` | 检查真实画布连接、样式、宿主标记和遥测，或报告手动暂停。Check the live mount or report a manual pause. |
+| `node inject.js --off` | 卸载并暂停本次应用会话的自动补注。Remove the skin and pause automatic reapplication for this session. |
+| `Mirage-AutoWatch.vbs` | 可选的当前用户监听入口。Optional watcher for the current Windows user. |
+
+- 调试端口仅供本机使用，请勿转发或对外开放。卸载皮肤不会关闭已开启的调试端口。要关闭端口，请退出监听，完全退出 Codex 后按原方式启动。
+- 启动器和监听器只会对可确认、启动不足 15 秒的单个无端口新会话请求正常关闭。关闭失败或会话已有 15 秒时保留原进程。使用中的窗口应由用户自行保存并退出。
+- 如需登录时监听，可将 `Mirage-AutoWatch.vbs` 的快捷方式放入 `shell:startup`。删除快捷方式可取消下次登录启动。手动卸载后，页面刷新仍保持暂停。手动挂载或应用进程冷重启后解除暂停。
+- Keep the debugging port local. Removing the skin leaves the port open. To close it, stop the watcher and restart Codex normally. Only a single identified launch under 15 seconds old can receive a normal close request. Neither launcher forces Codex to exit.
+- To opt into watching at sign-in, place a shortcut to `Mirage-AutoWatch.vbs` in `shell:startup`. Remove it to disable future starts. A manual pause survives page reloads and ends on manual activation or the next cold launch.
+
+## 观测指南 · Observatory controls
+
+| 操作 / Control | 效果 / Result |
+| --- | --- |
+| **Mirage** · Alt+M | 打开选星台，调整画质与黑洞参数。Open the 3D selector and tuning controls. |
+| 胶囊右半 / Right segment | 转交宿主模型菜单。Open the native model picker. |
+| **星图** · Alt+S | 全屏星图，支持拖动、滚轮缩放。Explore the atlas by dragging and zooming. |
+| 双击右键 / Double right-click | 召唤或收起漫游黑洞。Esc 退出。Toggle the wandering black hole. Press Esc to dismiss. |
+| 双击空白处 / Double-click empty space | Omni 展开推导，GPT-6.3 Astra 召唤星冕或重播星芒。Show Omni derivations or replay the GPT-6.3 Astra flare. |
+| Ctrl+K | **仅独立预览页**的命令面板。Command menu on the **offline stage only**. |
+
+Luna（月华）、Terra（星海）、Sol（日冕）、Astra（黑曜）与 Omni（万象）可跟随宿主模型或独立锁定。Mirage 的视觉选择不会替你更换聊天模型。Terra 默认随机显示 1–5 颗卫星，可手动调整到 1–25 颗。Omni 从 525 条跨学科公式与符号中轮换投影。
+
+Astra 有 **M31 旋涡、白色星团、五彩星云、星冕** 四态。支持 GPT-6.3 Astra 联动，星冕可常驻。重复点击 Astra 可循环切换。侧栏徽标保留镂光、慢扫光和指针倾转，Omni 使用研究所所标。
+
+Choose Luna, Terra, Sol, Astra or Omni. Follow the host model or lock the visuals independently. Astra cycles through **M31, White Cluster, Multicolour Nebula and Crown**. GPT-6.3 Astra supports Crown, which stays visible until the appearance changes. Terra supports 1–25 satellites. Omni draws from 525 formulas and symbols.
+
+### 轨道迁移 · Orbital Shift
+
+切换天体时，旧天体沿弧线散开，新天体在约 1.4 秒内汇聚。Astra 形态间的过渡约 0.8 秒。只改推理强度时，胶囊提示变化，天空保持原状。减少动态效果、流速为零或播放影片时跳过迁移。
+
+The sky transitions between bodies in about 1.4 seconds, or 0.8 seconds between Astra forms. Reasoning changes only affect the controls. Reduced motion, zero speed and film playback skip the transition.
+
+### 初光 · First Light
+
+研究所的黑银光圈在冷启动时校准一次，约 3.5 秒。点按、滚动或按键即可略过。Alt+M 打开「深空架构研究所 · 初光」可关闭自动播放，或用「重播初光」观看完整的 6.4 秒动画。遵循系统的减少动态效果偏好。
+
+The institute iris opens once per cold start. Click, scroll or press a key to skip. Open Alt+M to disable autoplay or replay the full 6.4-second sequence. Reduced motion disables autoplay.
+
+### 来时路 · The Way We Came
+
+《历史回声》全片 3 分 06 秒，19 个节点从 Transformer 走到 Codex 应用。山景城与旧金山是机构的地理标记。2022 年段落引用 [OpenAI 发布页](https://openai.com/index/chatgpt/) 首句，附中文翻译。其余对话示例为创作。
+
+在 GPT-6.3 Astra 的「星冕」形态下，按住侧栏水晶徽标 3 秒，或按 Alt+Shift+L。点画面暂停或继续，底部可开声音，Esc 随时返回。影片结束时，蓝白星飞回正在运行的对话。没有可见运行图标时，它回到徽标或窗口中心。双击空白处仍只重播星芒。独立预览页选中星冕即可体验。
+
+With GPT-6.3 Astra in Crown, hold the sidebar emblem for three seconds or press Alt+Shift+L. The film starts muted. Click to pause or resume, enable sound at the bottom, or press Esc to return. Select Crown in the standalone preview to watch offline.
+
+桌面版需要 AutoWatch 和本地 `assets/mirage-way-home-echoes.mp4`。影片按需加载，播放期间暂停天体引擎，退出后释放视频。片中地理数据用于艺术化展示，连线、天体比例和轨道均为视觉演绎。配乐《子午线》为本片程序合成。
+
+The desktop player relies on AutoWatch for on-demand local playback. The 186-second film uses pre-rendered imagery, stylized orbits and illustrative connections. Original synthesized score — *Meridian*.
+
+- 地球夜光与地表 / Earth imagery — NASA Earth Observatory, [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) and [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography/).
+- 云层 / Clouds — [NASA Blue Marble](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/).
+- 月面与海岸线 / Lunar surface and coastlines — [NASA’s Scientific Visualization Studio, Ernie Wright, LRO / LROC](https://svs.gsfc.nasa.gov/4720/) and [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/).
+- 2017–2022 — [Transformer](https://arxiv.org/abs/1706.03762), [GPT](https://openai.com/index/language-unsupervised/), [GPT-2](https://openai.com/index/better-language-models/), [GPT-3](https://arxiv.org/abs/2005.14165), [OpenAI Codex](https://openai.com/index/openai-codex/), [InstructGPT](https://openai.com/index/instruction-following/), [ChatGPT](https://openai.com/index/chatgpt/).
+- 2023–2024 — [GPT-4](https://openai.com/index/gpt-4-research/), [Vision & Voice](https://openai.com/index/chatgpt-can-now-see-hear-and-speak/), [GPTs](https://openai.com/index/introducing-gpts/), [Memory](https://openai.com/index/memory-and-new-controls-for-chatgpt/), [GPT-4o](https://openai.com/index/hello-gpt-4o/), [o1](https://openai.com/index/introducing-openai-o1-preview/), [Canvas](https://openai.com/index/introducing-canvas/), [Search](https://openai.com/index/introducing-chatgpt-search/).
+- 2025–2026 — [Deep research](https://openai.com/index/introducing-deep-research/), [Codex](https://openai.com/index/introducing-codex/), [GPT-5](https://openai.com/index/introducing-gpt-5/), [Codex app](https://openai.com/index/introducing-the-codex-app/).
+
+### 渲染与休眠 · Rendering and sleep
+
+- WebGL2 粒子渲染、Bloom 辉光与 ACES 风格色调映射。常规质量档位为 12、16、19.5、30 万颗主体粒子，常驻星冕绘制 6.2 万颗。帧率目标为 60 FPS，实际表现取决于设备和窗口负载。
+- 可见窗口无任务且无输入 5.5 秒后停止逐帧渲染。输入、重新聚焦或任务开始会唤醒。隐藏窗口暂停。空闲两分钟的黑洞彩蛋保留独立计时。
+- **仅 Omni 万象模式**在任务连续运行满 60 秒后点亮右上角的炫彩星云。其余场景减速定格，任务结束后平滑恢复。切出 Omni 即清除彩蛋。四个独立天体保持正常动态，星冕只保留原有的一道蓝白星弧。宿主控件始终可用。
+- WebGL2, Bloom and ACES-style tone mapping target 60 FPS. Standard body presets span 120,000–300,000 particles. Crown uses 62,000. Performance varies by device.
+- Rendering pauses while hidden or after 5.5 seconds without input or a running task. Input, focus and task activity wake it. The two-minute black hole has its own timer. Only Omni displays the upper-right nebula after 60 seconds of continuous task activity. The rest of the scene settles until the task ends. Leaving Omni clears the effect immediately. Single-body views keep moving, including the original single arc in Crown. Host controls remain usable.
+
+## 署名与灵感借物表 · Credits and inspirations
+
+**自然科学院 · 深空架构研究所（ANS · DSAI）**  
+**共创 / Co-creators**　SCNet-max · H.N · Gemini · Antigravity · ChatGPT / Codex
+
+**使用模型 / Models**　GPT · SCNET · Gemini
+
+| 来源 / Source | 灵感或素材 / Contribution |
+| --- | --- |
+| [Obsidian Prism · RMvdesi](https://github.com/RMvdesi/obsidian-prism) · [泷MvI-ng](https://b23.tv/kgLNJwn) | 光学界面、休眠、棘轮交互及离线演示思路 / Optical UI, idle rendering, dial interaction and offline staging |
+| [Yasir · @yasirahmadnoori](https://x.com/yasirahmadnoori) | 宇宙色板 / Low Orbit, Pleiades, Orion Nebula, Andromeda |
+| [Ercan · @ercankeskinx](https://x.com/ercankeskinx) | Sky Gradient Palettes、渐变与刻度排版 / Gradients and scale typography |
+| [Levi 卧云 · @Leviwoyun](https://x.com/Leviwoyun) · gif-factory | AI 工作流与开源展示 / Creative workflow and project presentation |
+| [百草净华NXD · 黑洞 v3 版](https://www.bilibili.com/video/BV1ozYX6wE64/) · [XboxNahida / ghostty-blackhole-main](https://github.com/XboxNahida/ghostty-blackhole-main) | 引力透镜与漫游黑洞 / Lensing and wandering black hole |
+| 时代丶先驱者 | 倾斜窗口、指示线与章节时间轴 / Window composition, callouts and timeline |
+| [Gravity Journey](https://gravity-journey-d8frjj7e4075568c-1486766805.tcloudbaseapp.com/) | 光圈揭幕、时空界面 / Aperture reveal and space-time HUD |
+| [Simple Icons 13.21.0](https://github.com/simple-icons/simple-icons/tree/13.21.0) | 六瓣结矢量路径来源，按源码标注 / Source credited in the code for the OpenAI mark |
+
+本仓库仅含内置影片《来时路 · 历史回声》，不含宣传片。The only video bundled here is The Way We Came · Echoes.
+
+## 演示与独立声明 · Demo and independent project notice
+
+独立舞台的会话为虚构示例，可离线逐帧渲染。正式视频工程与输出单独管理。发布源码时请排除 `work/`、本机日志、截图与临时文件。
+
+Mirage 是独立社区项目，与 OpenAI 无隶属、合作或官方背书关系。运行时皮肤不修改官方安装文件，可卸载。开源协议尚未选定，本版未附代码授权协议。
+
+The offline stage uses fictional conversations. Production footage and personal captures stay outside the release. Mirage is an independent community project, unaffiliated with and not endorsed by OpenAI. The skin is reversible and leaves installed application files unchanged. A source license has yet to be selected.

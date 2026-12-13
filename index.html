@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="mirage-v18">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>自然科学院 · 深空架构研究所 · ANS · DSAI — Mirage v1.8.27</title>
+  <link rel="stylesheet" href="./assets/mirage-observatory-glass.css" />
+  <link rel="stylesheet" href="./assets/mirage-shell.css" />
+</head>
+<body>
+  <div class="mx-app mx-shell">
+    <!-- ------------------------------ 侧栏 ------------------------------ -->
+    <aside class="mx-sidebar">
+      <div class="mx-brand">
+        <div class="mx-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 512 512" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M 216.45 377.74 A 128 128 0 1 1 295.55 377.74" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M 150.63 326.9 A 128.4 128.4 0 1 1 378.04 220.85 A 127 127 0 1 0 150.63 326.9 Z" fill="currentColor"/>
+            <g fill="none" stroke="currentColor" stroke-linecap="round">
+              <path d="M 271.47 108.81 A 148 148 0 0 1 384.17 182" stroke-width="3.4"/>
+              <line x1="305.99" y1="125.77" x2="312.08" y2="109.89" stroke-width="3.6"/>
+              <line x1="331.98" y1="139.01" x2="341.24" y2="124.75" stroke-width="3.6"/>
+              <line x1="354.64" y1="157.36" x2="366.66" y2="145.34" stroke-width="3.6"/>
+              <line x1="372.99" y1="180.02" x2="387.25" y2="170.76" stroke-width="3.6"/>
+            </g>
+            <g transform="rotate(-21 256 256)">
+              <path d="M 158 216.16 A 196 46 0 0 1 354 216.16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.78"/>
+              <path d="M 398.17 223.73 A 198.2 47.6 0 1 1 113.03 223.73 L 116.5 224.7 A 194.2 44.2 0 1 0 395.9 224.7 Z" fill="currentColor"/>
+            </g>
+            <path d="M 256 74 L 258.1 236 Q 258.4 253.6 276 253.9 L 438 256 L 276 258.1 Q 258.4 258.4 258.1 276 L 256 438 L 253.9 276 Q 253.6 258.4 236 258.1 L 74 256 L 236 253.9 Q 253.6 253.6 253.9 236 Z" fill="currentColor"/>
+            <circle cx="365.51" cy="256" r="8.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="mx-brand-text">
+          <span class="mx-brand-title">自然科学院 · 深空架构研究所</span>
+          <span class="mx-brand-sub">ANS · DSAI · Mirage v1.8.27</span>
+        </div>
+      </div>
+
+      <button class="mx-newchat" type="button" id="mx-newchat">
+        <span>新建会话</span>
+        <kbd>⌘ N</kbd>
+      </button>
+
+      <div class="mx-side-label">最近的会话</div>
+      <ul class="mx-thread-list">
+        <li class="mx-thread is-active" data-body="terra" data-title="对比 Codex 主题与 AI 动效配色">
+          <span class="mx-thread-dot"></span>
+          <span>
+            <span class="mx-thread-title">对比 Codex 主题与 AI 动效配色</span>
+            <span class="mx-thread-meta">2 分钟前 · terra</span>
+          </span>
+          <span class="mx-thread-check" aria-hidden="true">✓</span>
+        </li>
+        <li class="mx-thread" data-body="astra" data-title="弥散玻璃的折射率参数化">
+          <span class="mx-thread-dot"></span>
+          <span>
+            <span class="mx-thread-title">弥散玻璃的折射率参数化</span>
+            <span class="mx-thread-meta">今天 14:20 · astra</span>
+          </span>
+          <span class="mx-thread-check" aria-hidden="true">✓</span>
+        </li>
+        <li class="mx-thread" data-body="luna" data-title="把星图投影换成等距圆柱">
+          <span class="mx-thread-dot"></span>
+          <span>
+            <span class="mx-thread-title">把星图投影换成等距圆柱</span>
+            <span class="mx-thread-meta">今天 11:02 · luna</span>
+          </span>
+          <span class="mx-thread-check" aria-hidden="true">✓</span>
+        </li>
+        <li class="mx-thread" data-body="sun" data-title="日冕流束的角度噪声">
+          <span class="mx-thread-dot"></span>
+          <span>
+            <span class="mx-thread-title">日冕流束的角度噪声</span>
+            <span class="mx-thread-meta">昨天 · sun</span>
+          </span>
+          <span class="mx-thread-check" aria-hidden="true">✓</span>
+        </li>
+      </ul>
+
+      <div class="mx-sidebar-foot">
+        <span class="mx-celestial-dot" style="color:#60a5fa;background:#60a5fa"></span>
+        <span>本地工作区 · 离线运行</span>
+      </div>
+    </aside>
+    <div class="mx-resizer" id="mx-resizer" title="拖拽调整侧栏宽度"></div>
+
+    <!-- ------------------------------ 主区 ------------------------------ -->
+    <div class="mx-main">
+      <div class="mx-topbar">
+        <div class="mx-crumb">
+          <span>工作区</span><span class="sep">/</span>
+          <b>ChatGPT · Codex</b><span class="sep">/</span>
+          <span id="mx-crumb-title">UI 换肤</span>
+        </div>
+        <span class="mx-spacer"></span>
+        <button class="mx-icon-btn" type="button" id="mx-btn-search" title="搜索 / 聚焦输入">⌕</button>
+        <button class="mx-icon-btn" type="button" id="mx-btn-settings" title="打开观测台设置">⚙</button>
+      </div>
+
+      <div class="mx-conversation" id="mx-conv">
+        <div class="mx-pull-indicator" id="mx-pull"><div class="mx-pull-drop" id="mx-pull-drop"></div></div>
+        <div class="mx-turn">
+          <div class="mx-msg-user">
+            把 v1.7 的观测台皮肤换成真正能替换 Codex 界面的版本，天体质感再抬一档，
+            顺便看看玻璃和光效还有多少空间。
+          </div>
+        </div>
+
+        <div class="mx-turn">
+          <div class="mx-msg-ai">
+            <div class="mx-avatar" aria-hidden="true"></div>
+            <div class="mx-msg-body">
+              <div class="mx-msg-head">
+                <span id="mx-ai-name" class="mx-model-tag">Astra</span>
+                <span>·</span><span>WebGL HDR</span>
+                <span class="mx-latency">0.9 s</span>
+              </div>
+              <div class="mx-msg-text">
+                界面已经整体替换为观测台外壳：<strong>侧栏、会话流、输入框</strong>都是真实 DOM，
+                底下跑的是新引擎。天体质感从「径向渐变球」升级为
+                <strong>程序化表面纹理 + 逐像素球面光照</strong>：临边昏暗、菲涅尔边缘光、
+                海面镜面高光、云层随 N·L 变化，日冕也换成了带角度噪声的锥形流束。
+              </div>
+
+              <div class="mx-card">
+                <div class="mx-card-head">
+                  <span class="file">payload/mirage-astrophysics-engine.js</span>
+                  <span class="add">+412</span><span class="del">−168</span><button class="mx-card-copy" type="button" id="mx-copy-code">复制</button>
+                </div>
+                <pre class="mx-code"><code><span class="c">// 球面着色：临边昏暗 + 镜面 + 菲涅尔</span>
+<span class="k">const</span> limb = 1 - uDark * (1 - nz);
+<span class="k">const</span> shade = emissive ? limb : (ambient + diffuse * ndl);
+<span class="k">if</span> (ocean &gt; 0.02) {
+  <span class="k">const</span> sp = spec[i] * ocean * 165 * (0.25 + 0.75 * ndl);
+  r += sp; g += sp * 1.05; b += sp * 1.15;
+}</code></pre>
+              </div>
+
+              <div class="mx-msg-text">
+                玻璃层现在拆成六个可独立调的物理层（折射 / 镜面 / 颗粒 / 暗角 / 切边），
+                并加了指针跟随高光与切天体时的瞬时补光。
+              </div>
+
+              <div class="mx-actions">
+                <button class="mx-mini-btn" type="button" id="mx-btn-drawer">打开观测台 ⌥M</button>
+                <button class="mx-mini-btn" type="button" id="mx-btn-atlas">进入星图 ⌥S</button>
+                <button class="mx-mini-btn" type="button" id="mx-btn-cycle">切换天体</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-composer-wrap">
+        <div class="mx-composer">
+          <textarea id="mx-input" placeholder="给 Mirage 发消息…（Enter 发送，Shift+Enter 换行）"></textarea>
+          <div class="mx-composer-bar">
+            <button class="mx-mini-btn" type="button" id="mx-btn-attach">＋ 载入背景</button>
+            <button class="mx-mini-btn" type="button" id="mx-quality">画质：高</button>
+            <button class="mx-mini-btn" type="button" id="mx-btn-reasoning">深度思考</button>
+            <button class="mx-send" type="button" id="mx-send">发送 ↑</button>
+          </div>
+        </div>
+        <div class="mx-hint">( ANS · DSAI ) · ( 自然科学院 · 深空架构研究所 ) · ( WEBGL HDR ) — Academy of Natural Sciences · Deep-Space Architecture Institute</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 截图/验收时可冻结时间，保证画面可复现：index.html?freeze=1.2
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.has("freeze")) window.MIRAGE_FREEZE = Number(q.get("freeze"));
+      if (q.has("body")) window.MIRAGE_BODY = q.get("body");
+      if (q.has("open")) window.MIRAGE_OPEN = q.get("open");
+    })();
+  </script>
+  <script src="./assets/mirage-astrophysics-engine.js"></script>
+  <script src="./assets/mirage-first-light.js"></script>
+  <script src="./assets/mirage-codex-bridge.js"></script>
+  <script>
+    // 外壳自身的轻交互：发送、快捷键、状态同步（纯演示，不发请求）
+    (function () {
+      var input = document.getElementById("mx-input");
+      var send = document.getElementById("mx-send");
+      var conv = document.getElementById("mx-conv");
+
+      function push(text) {
+        var t = document.createElement("div");
+        t.className = "mx-turn";
+        t.innerHTML = '<div class="mx-msg-user"></div>';
+        t.firstChild.textContent = text;
+        conv.appendChild(t);
+        conv.scrollTop = conv.scrollHeight;
+
+        var ui = window.MirageUI;
+        var modelLabel = ui && ui.prefs ? (ui.prefs.body || "astra").replace(/^./, function (c) { return c.toUpperCase(); }) + " " + (ui.prefs.modelVersion || "6.2") : "Astra 6.2";
+        setTimeout(function () {
+          var ai = document.createElement("div");
+          ai.className = "mx-turn";
+          ai.innerHTML =
+            '<div class="mx-msg-ai">' +
+              '<div class="mx-avatar" aria-hidden="true"></div>' +
+              '<div class="mx-msg-body">' +
+                '<div class="mx-msg-head"><span class="mx-model-tag">' + modelLabel + '</span><span>·</span><span>WebGL HDR</span><span class="mx-latency">0.3 s</span></div>' +
+                '<div class="mx-msg-text">已收到指令，当前正在使用本地预览外壳响应。若需连接真实模型，可通过 <code>inject.js --on</code> 注入正在运行的 ChatGPT / Codex 桌面端。</div>' +
+              '</div>' +
+            '</div>';
+          conv.appendChild(ai);
+          conv.scrollTop = conv.scrollHeight;
+        }, 260);
+      }
+
+      document.querySelectorAll(".mx-thread").forEach(function (item) {
+        item.addEventListener("click", function () {
+          document.querySelectorAll(".mx-thread.is-active").forEach(function (a) { a.classList.remove("is-active"); });
+          item.classList.add("is-active");
+          var ct = document.getElementById("mx-crumb-title");
+          if (ct && item.dataset.title) ct.textContent = item.dataset.title;
+          if (item.dataset.body && window.MirageUI && window.MirageUI.selectBody) {
+            window.MirageUI.selectBody(item.dataset.body);
+          }
+        });
+      });
+
+      var copyBtn = document.getElementById("mx-copy-code");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var codeEl = copyBtn.closest(".mx-card") && copyBtn.closest(".mx-card").querySelector("pre");
+          var txt = codeEl ? codeEl.textContent : "";
+          function done() {
+            copyBtn.textContent = "已复制 ✓";
+            setTimeout(function () { copyBtn.textContent = "复制"; }, 1400);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(done).catch(function () {
+              var ta = document.createElement("textarea");
+              ta.value = txt; document.body.appendChild(ta); ta.select();
+              try { document.execCommand("copy"); } catch (_) {}
+              ta.remove(); done();
+            });
+          } else { done(); }
+        });
+      }
+
+      send.addEventListener("click", function () {
+        var v = input.value.trim();
+        if (!v) return;
+        push(v);
+        input.value = "";
+      });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send.click(); }
+      });
+
+      var newChatBtn = document.getElementById("mx-newchat");
+      if (newChatBtn) newChatBtn.addEventListener("click", function () {
+        if (input) { input.value = ""; input.focus(); }
+      });
+      var searchBtn = document.getElementById("mx-btn-search");
+      if (searchBtn) searchBtn.addEventListener("click", function () {
+        if (input) input.focus();
+      });
+      var settingsBtn = document.getElementById("mx-btn-settings");
+      if (settingsBtn) settingsBtn.addEventListener("click", function () {
+        if (window.MirageUI) window.MirageUI.setDrawer(!window.MirageUI.isDrawerOpen());
+      });
+      var attachBtn = document.getElementById("mx-btn-attach");
+      if (attachBtn) attachBtn.addEventListener("click", function () {
+        var wp = document.getElementById("mirage-wallpaper-pick");
+        if (wp) wp.click();
+      });
+      var rBtn = document.getElementById("mx-btn-reasoning");
+      var rOrder = ["low", "medium", "high", "xhigh"];
+      if (rBtn) rBtn.addEventListener("click", function () {
+        if (!window.MirageUI) return;
+        var cur = window.MirageUI.prefs.reasoning || "high";
+        var next = rOrder[(rOrder.indexOf(cur) + 1) % rOrder.length];
+        window.MirageUI.setReasoning(next);
+      });
+      var qBtn = document.getElementById("mx-quality");
+      var qNames = { low: "画质：低", medium: "画质：中", high: "画质：高", ultra: "画质：极高" };
+      var qOrder = ["low", "medium", "high", "ultra"];
+      if (qBtn) {
+        qBtn.addEventListener("click", function () {
+          if (!window.MirageUI) return;
+          var cur = window.MirageUI.prefs.quality || "high";
+          var next = qOrder[(qOrder.indexOf(cur) + 1) % qOrder.length];
+          window.MirageUI.setQuality(next);
+        });
+      }
+
+      var bDrawer = document.getElementById("mx-btn-drawer");
+      if (bDrawer) bDrawer.addEventListener("click", function () {
+        if (window.MirageUI) window.MirageUI.setDrawer(!window.MirageUI.isDrawerOpen());
+      });
+      var bAtlas = document.getElementById("mx-btn-atlas");
+      if (bAtlas) bAtlas.addEventListener("click", function () {
+        if (window.MirageUI) window.MirageUI.setAtlas(!window.MirageUI.engine.atlasMode);
+      });
+      var bCycle = document.getElementById("mx-btn-cycle");
+      var bodies = ["luna", "terra", "sun", "astra", "omni"];
+      if (bCycle) bCycle.addEventListener("click", function () {
+        if (!window.MirageUI) return;
+        var cur = window.MirageUI.prefs.body || "astra";
+        var next = bodies[(bodies.indexOf(cur) + 1) % bodies.length];
+        if (window.MirageUI.selectBody) window.MirageUI.selectBody(next);
+      });
+
+      window.addEventListener("mirage:state-change", function (e) {
+        var d = e.detail || {};
+        var name = document.getElementById("mx-ai-name");
+        if (name) name.textContent = (d.body || "astra").replace(/^./, function (c) { return c.toUpperCase(); });
+        if (qBtn && d.quality) qBtn.textContent = qNames[d.quality] || "画质：高";
+      });
+    })();
+  </script>
+
+  <div class="mx-split-badge" id="mx-split-badge">260 px · 20%</div>
+  <div class="mx-lasso-box" id="mx-lasso-box"></div>
+  <div class="mx-cmd-backdrop" id="mx-cmd-backdrop" role="dialog" aria-label="命令面板">
+    <div class="mx-cmd-panel" id="mx-cmd-panel">
+      <div class="mx-cmd-head">
+        <button type="button" class="mx-cmd-crumb" id="mx-cmd-crumb">← 返回</button>
+        <input type="text" class="mx-cmd-input" id="mx-cmd-input" placeholder="输入命令或搜索子菜单… (⌘K / Esc)" />
+      </div>
+      <div class="mx-cmd-list" id="mx-cmd-list"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // 1. 流体分栏拖拽切割
+      var resizer = document.getElementById("mx-resizer");
+      var appEl = document.querySelector(".mx-app");
+      var splitBadge = document.getElementById("mx-split-badge");
+      if (resizer && appEl) {
+        var draggingSplit = false;
+        resizer.addEventListener("pointerdown", function (e) {
+          draggingSplit = true;
+          resizer.classList.add("is-dragging");
+          if (splitBadge) splitBadge.classList.add("is-visible");
+          resizer.setPointerCapture(e.pointerId);
+        });
+        resizer.addEventListener("pointermove", function (e) {
+          if (!draggingSplit) return;
+          var w = Math.max(196, Math.min(420, Math.round(e.clientX - 10)));
+          appEl.style.setProperty("--mx-side-w", w + "px");
+          if (splitBadge) {
+            var pct = Math.round((w / Math.max(1, window.innerWidth)) * 100);
+            splitBadge.textContent = w + " px · " + pct + "%";
+          }
+        });
+        function endSplit() {
+          if (!draggingSplit) return;
+          draggingSplit = false;
+          resizer.classList.remove("is-dragging");
+          if (splitBadge) splitBadge.classList.remove("is-visible");
+        }
+        resizer.addEventListener("pointerup", endSplit);
+        resizer.addEventListener("pointercancel", endSplit);
+      }
+
+      // 2. 侧栏框选套索实时多选
+      var threadList = document.querySelector(".mx-thread-list");
+      var lassoBox = document.getElementById("mx-lasso-box");
+      if (threadList && lassoBox) {
+        var lassoStart = null;
+        threadList.addEventListener("pointerdown", function (e) {
+          if (e.button !== 0) return;
+          lassoStart = { x: e.clientX, y: e.clientY, moved: false };
+        });
+        window.addEventListener("pointermove", function (e) {
+          if (!lassoStart) return;
+          var dx = e.clientX - lassoStart.x, dy = e.clientY - lassoStart.y;
+          if (!lassoStart.moved && Math.hypot(dx, dy) < 8) return;
+          lassoStart.moved = true;
+          var x0 = Math.min(lassoStart.x, e.clientX), y0 = Math.min(lassoStart.y, e.clientY);
+          var x1 = Math.max(lassoStart.x, e.clientX), y1 = Math.max(lassoStart.y, e.clientY);
+          lassoBox.style.display = "block";
+          lassoBox.style.left = x0 + "px"; lassoBox.style.top = y0 + "px";
+          lassoBox.style.width = (x1 - x0) + "px"; lassoBox.style.height = (y1 - y0) + "px";
+          threadList.querySelectorAll(".mx-thread").forEach(function (item) {
+            var r = item.getBoundingClientRect();
+            var hit = !(r.right < x0 || r.left > x1 || r.bottom < y0 || r.top > y1);
+            item.classList.toggle("is-lasso", hit);
+          });
+        });
+        window.addEventListener("pointerup", function () {
+          if (lassoStart) { lassoStart = null; lassoBox.style.display = "none"; }
+        });
+      }
+
+      // 3. 液滴张力下拉刷新
+      var conv = document.getElementById("mx-conv");
+      var pullEl = document.getElementById("mx-pull");
+      var pullDrop = document.getElementById("mx-pull-drop");
+      if (conv && pullEl && pullDrop) {
+        var pullStartY = null;
+        conv.addEventListener("pointerdown", function (e) {
+          if (conv.scrollTop <= 1 && !e.target.closest("button,pre,code")) {
+            pullStartY = e.clientY;
+          }
+        });
+        window.addEventListener("pointermove", function (e) {
+          if (pullStartY === null) return;
+          var dy = Math.max(0, Math.min(72, (e.clientY - pullStartY) * 0.55));
+          if (dy < 4) return;
+          pullEl.style.height = dy + "px";
+          var stretch = 1 + (dy / 72) * 0.65;
+          pullDrop.style.transform = "scaleY(" + stretch.toFixed(2) + ") scaleX(" + (1 / Math.sqrt(stretch)).toFixed(2) + ")";
+        });
+        window.addEventListener("pointerup", function () {
+          if (pullStartY === null) return;
+          var h = parseFloat(pullEl.style.height || "0");
+          pullStartY = null;
+          if (h > 44) {
+            pullDrop.style.transform = "";
+            pullDrop.classList.add("is-spinning");
+            setTimeout(function () {
+              pullDrop.classList.remove("is-spinning");
+              pullEl.style.height = "0px";
+            }, 720);
+          } else {
+            pullDrop.style.transform = "";
+            pullEl.style.height = "0px";
+          }
+        });
+      }
+
+      // 4. Raycast 风格命令面板（单容器二级钻取 + 高度呼吸 + ⌘K）
+      var cmdBack = document.getElementById("mx-cmd-backdrop");
+      var cmdList = document.getElementById("mx-cmd-list");
+      var cmdInput = document.getElementById("mx-cmd-input");
+      var cmdCrumb = document.getElementById("mx-cmd-crumb");
+      var menus = {
+        root: [
+          { label: "切换天体模型", meta: "Luna / Terra / Sol / Astra / Omni →", sub: "bodies" },
+          { label: "切换色板主题", meta: "月华 / 星海 / 日冕 / 黑曜 →", sub: "themes" },
+          { label: "调节粒子画质", meta: "12万 – 30万微粒 →", sub: "quality" },
+          { label: "开启 3D 星图模式", meta: "Alt + S", run: function () { if (window.MirageUI) window.MirageUI.setAtlas(!window.MirageUI.engine.atlasMode); } }
+        ],
+        bodies: Object.keys(window.MirageAstrophysics.CELESTIAL_PROFILES).map(function (id) {
+          var profile = window.MirageAstrophysics.CELESTIAL_PROFILES[id];
+          return { label: profile.name, meta: profile.spectralClass, run: function () {
+            if (window.MirageUI) window.MirageUI.selectBody(id);
+          } };
+        }),
+        themes: [["luna-silver","月华"],["terra-azure","星海"],["sol-amber","日冕"],["obsidian","黑曜"]].map(function (theme) {
+          return { label: theme[1], meta: "暗色", run: function () {
+            var b = document.querySelector('[data-theme="' + theme[0] + '"]');
+            if (b) b.click();
+          } };
+        }),
+        quality: [
+          { label: "LOW · 120,000 粒子", meta: "低功耗", run: function () { if (window.MirageUI) window.MirageUI.setQuality("low"); } },
+          { label: "MEDIUM · 160,000 粒子", meta: "均衡", run: function () { if (window.MirageUI) window.MirageUI.setQuality("medium"); } },
+          { label: "HIGH · 195,000 粒子", meta: "推荐", run: function () { if (window.MirageUI) window.MirageUI.setQuality("high"); } },
+          { label: "ULTRA · 300,000 粒子", meta: "极限", run: function () { if (window.MirageUI) window.MirageUI.setQuality("ultra"); } }
+        ]
+      };
+      var curMenu = "root";
+      function renderCmd(dir) {
+        var q = (cmdInput.value || "").trim().toLowerCase();
+        var items = (menus[curMenu] || []).filter(function (it) {
+          return !q || it.label.toLowerCase().indexOf(q) !== -1 || it.meta.toLowerCase().indexOf(q) !== -1;
+        });
+        cmdCrumb.classList.toggle("is-visible", curMenu !== "root");
+        cmdList.classList.add(dir === "back" ? "slide-in" : "slide-out");
+        setTimeout(function () {
+          cmdList.innerHTML = "";
+          items.forEach(function (it, idx) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "mx-cmd-item" + (idx === 0 ? " is-focus" : "");
+            btn.innerHTML = "<span>" + it.label + "</span><span class='meta'>" + it.meta + "</span>";
+            btn.addEventListener("click", function () {
+              if (it.sub) { curMenu = it.sub; cmdInput.value = ""; renderCmd("fwd"); }
+              else if (it.run) { it.run(); setCmdOpen(false); }
+            });
+            cmdList.appendChild(btn);
+          });
+          cmdList.classList.remove("slide-out", "slide-in");
+        }, 120);
+      }
+      function setCmdOpen(open) {
+        cmdBack.classList.toggle("is-open", open);
+        if (open) { curMenu = "root"; cmdInput.value = ""; renderCmd("fwd"); setTimeout(function () { cmdInput.focus(); }, 30); }
+      }
+      cmdCrumb.addEventListener("click", function () { curMenu = "root"; cmdInput.value = ""; renderCmd("back"); });
+      cmdInput.addEventListener("input", function () { renderCmd("fwd"); });
+      cmdBack.addEventListener("click", function (e) { if (e.target === cmdBack) setCmdOpen(false); });
+      var sBtn = document.getElementById("mx-btn-search");
+      if (sBtn) sBtn.addEventListener("click", function () { setCmdOpen(true); });
+      window.addEventListener("keydown", function (e) {
+        if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) {
+          e.preventDefault();
+          setCmdOpen(!cmdBack.classList.contains("is-open"));
+        } else if (e.key === "Escape" && cmdBack.classList.contains("is-open")) {
+          setCmdOpen(false);
+        } else if (e.key === "Backspace" && cmdBack.classList.contains("is-open") && !cmdInput.value && curMenu !== "root") {
+          curMenu = "root"; renderCmd("back");
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

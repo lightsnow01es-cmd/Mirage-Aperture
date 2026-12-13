@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="自然科学院 · 深空架构研究所 ANS · DSAI Banner">
+  <rect width="1600" height="900" fill="#030406"/>
+  <g transform="translate(569.6 72) scale(0.9)" color="#F5F7FA">
+    <path d="M 216.45 377.74 A 128 128 0 1 1 295.55 377.74" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 150.63 326.9 A 128.4 128.4 0 1 1 378.04 220.85 A 127 127 0 1 0 150.63 326.9 Z" fill="currentColor"/>
+    <g fill="none" stroke="currentColor" stroke-linecap="round">
+      <path d="M 271.47 108.81 A 148 148 0 0 1 384.17 182" stroke-width="2.2"/>
+      <line x1="305.99" y1="125.77" x2="312.08" y2="109.89" stroke-width="2.35"/>
+      <line x1="331.98" y1="139.01" x2="341.24" y2="124.75" stroke-width="2.35"/>
+      <line x1="354.64" y1="157.36" x2="366.66" y2="145.34" stroke-width="2.35"/>
+      <line x1="372.99" y1="180.02" x2="387.25" y2="170.76" stroke-width="2.35"/>
+    </g>
+    <g transform="rotate(-21 256 256)">
+      <path d="M 158 216.16 A 196 46 0 0 1 354 216.16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" opacity="0.78"/>
+      <path d="M 398.17 223.73 A 198.2 47.6 0 1 1 113.03 223.73 L 116.5 224.7 A 194.2 44.2 0 1 0 395.9 224.7 Z" fill="currentColor"/>
+    </g>
+    <path d="M 256 74 L 258.1 236 Q 258.4 253.6 276 253.9 L 438 256 L 276 258.1 Q 258.4 258.4 258.1 276 L 256 438 L 253.9 276 Q 253.6 258.4 236 258.1 L 74 256 L 236 253.9 Q 253.6 253.6 253.9 236 Z" fill="currentColor"/>
+    <circle cx="365.51" cy="256" r="7.5" fill="currentColor"/>
+  </g>
+  <text x="800" y="606" text-anchor="middle" fill="#F2F4F8" font-family="'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif" font-size="52" font-weight="500" letter-spacing="18">自然科学院 · 深空架构研究所</text>
+  <line x1="330" y1="670" x2="585" y2="670" stroke="rgba(242,244,248,0.72)" stroke-width="1.6"/>
+  <line x1="1015" y1="670" x2="1270" y2="670" stroke="rgba(242,244,248,0.72)" stroke-width="1.6"/>
+  <text x="800" y="679" text-anchor="middle" fill="#E8ECF2" font-family="'Inter', 'SF Pro Display', 'Segoe UI', system-ui, sans-serif" font-size="27" font-weight="400" letter-spacing="10">ANS · DSAI</text>
+  <text x="800" y="732" text-anchor="middle" fill="rgba(226,230,238,0.76)" font-family="'Inter', 'SF Pro Text', 'Segoe UI', system-ui, sans-serif" font-size="16.5" font-weight="400" letter-spacing="5.5">ACADEMY OF NATURAL SCIENCES · DEEP-SPACE ARCHITECTURE INSTITUTE</text>
+</svg>
