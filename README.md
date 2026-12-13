@@ -4,6 +4,12 @@
 
 *A Gift to ChatGPT & Codex*
 
+[下载 ZIP · Download](https://github.com/lightsnow01es-cmd/Mirage-Aperture/archive/refs/heads/main.zip)　·　[MIT 代码许可 · Code license](LICENSE)
+
+把 ZIP **完整解压**，再用支持 WebGL2 的浏览器打开 `index.html`，即可离线预览。预览无需登录、Node.js 或调试端口。桌面模式请在 Windows 上安装 Node.js（建议 24 版），先保存工作并自行退出 Codex，再双击 `Start-Codex-Mirage.bat`。启动器依赖兼容的 Windows 商店版 Codex，更新宿主后可能需要适配。
+
+Extract the **entire ZIP** and open `index.html` in a WebGL2 browser. The standalone preview works offline without an account, Node.js or a debugging port. For a compatible Microsoft Store installation of Codex on Windows, install Node.js (24 recommended), save your work, quit Codex and run `Start-Codex-Mirage.bat`. Host updates may affect compatibility.
+
 ## 交给 Codex / AI 一键安装 · Install with an assistant
 
 复制下面这段给本机的 Codex。先解压项目，保留目录结构。
@@ -90,29 +96,49 @@ The desktop player relies on AutoWatch for on-demand local playback. The 186-sec
 
 ## 署名与致谢 · Credits & acknowledgements
 
-**自然科学院 · 深空架构研究所 (ANS · DSAI)** ｜ SCNet-max · H.N · Gemini · Antigravity · ChatGPT / Codex
+**自然科学院 · 深空架构研究所 (ANS · DSAI)**
 
-**使用模型 / Models**　GPT · SCNET · Gemini
+**AI 协同创作 / AI tools**　Gemini · Antigravity · ChatGPT / Codex
 
-### 设计与交互灵感 · Design and interaction
+**参与模型 / Models**　GPT · SCNET · Gemini
 
-| 作品与作者 / Work and creator | 启发 / Inspiration |
+### 特别鸣谢 · Special thanks
+
+#### [RMvdesi](https://github.com/RMvdesi/obsidian-prism) · [泷MvI-ng](https://b23.tv/kgLNJwn)
+
+**Obsidian Prism · 黑曜棱镜**　感谢 WebGL2 光学界面、空闲休眠、明暗色板、棘轮滑块和遥测方面的启发。宣传片参考了其离线舞台、光学扫光、拉焦、微距与多窗构图。
+The optical UI, idle rendering, palettes, controls and telemetry informed Mirage. The offline stage, light sweeps, rack focus and window arrangements inspired the film.
+
+#### [Levi 卧云 · @Leviwoyun](https://x.com/Leviwoyun)
+
+**《UI 设计 5.0 / 7.0》** — 感谢其公开分享的设计提示词，为 Mirage 的光学视觉与交互设计提供了创作启发。
+
+- 液态玻璃透镜与 RGB 色散、长虹压纹玻璃扫光
+- 三次贝塞尔节点光流、153 颗磁力微点向量场、visionOS 三层空间景深
+- [gif-factory](https://woyun.me) 对 AI 创作工作流和开源作品展示的启发
+
+Thank you for sharing the design prompts behind *UI Design 5.0 / 7.0*. They inspired the glass refraction, fluted highlights, Bézier light paths, 153-point field and three depth planes. *gif-factory* informed the creative workflow and presentation.
+
+#### 时代丶先驱者 · Bilibili
+
+**《星雾重构实机演示》**　感谢微倾 3D 窗口、负空间排版、章节胶囊、细线指示框、时间轴和立体徽标带来的视觉启发。
+The tilted desktop, negative space, chapter markers, callouts, timeline and dimensional emblem informed the film’s visual language.
+
+### 视觉与交互灵感 · Visual and interaction references
+
+| 作者或项目 / Creator or project | 作品与启发 / Work and inspiration |
 | --- | --- |
-| [Obsidian Prism · RMvdesi](https://github.com/RMvdesi/obsidian-prism) · [泷MvI-ng](https://b23.tv/kgLNJwn) | WebGL2 光学界面、空闲休眠、明暗色板、棘轮滑块与遥测。离线舞台、扫光、拉焦和弧形多窗也受其启发。 / Optical UI, idle rendering, palettes, controls, telemetry and offline cinematography. |
-| 宇宙尺度深空色卡 · [Yasir @yasirahmadnoori](https://x.com/yasirahmadnoori) | 从近地轨道到仙女座的尺度纵深与星云色彩。 / Low Orbit, Pleiades, Orion Nebula and Andromeda. |
-| Sky Gradient Palettes · [Ercan @ercankeskinx](https://x.com/ercankeskinx) | 竖向渐变色卡、百分比标尺、HEX 色标与色块排列。 / Vertical gradients, scales, hex stops and swatches. |
-| [gif-factory · Levi 卧云](https://woyun.me) · [@Leviwoyun](https://x.com/Leviwoyun) | AI 辅助创作流程与开源作品展示。 / AI-assisted workflows and open-source presentation. |
-| [《黑洞v3版》· 百草净华NXD](https://www.bilibili.com/video/BV1ozYX6wE64/) | 史瓦西黑洞的光影、引力透镜与吸积盘。 / Black hole lighting, gravitational lensing and accretion disks. |
-| [Ghostty Blackhole · XboxNahida](https://github.com/XboxNahida/ghostty-blackhole-main) | 闲置时浮现、也能手动召唤的漫游黑洞。 / Idle and manual triggers for a wandering black hole. |
-| 《星雾重构实机演示》· 时代丶先驱者（B 站 / Bilibili） | 32∶68 留白与倾斜桌面、章节胶囊、细线标记、时间码和侧栏徽标。 / Desktop framing, chapter cues, callouts, timecode and sidebar emblem. |
-| [Gravity Journey](https://gravity-journey-d8frjj7e4075568c-1486766805.tcloudbaseapp.com/) | 光圈揭幕、天体轨迹、括号式仪表标记和 WebGL 降级思路。 / Aperture reveal, orbital curves, instrument markers and WebGL fallbacks. |
+| **[Yasir · @yasirahmadnoori](https://x.com/yasirahmadnoori)** | 宇宙尺度色卡的空间纵深与星云色彩 / Low Orbit, Pleiades, Orion Nebula and Andromeda |
+| **[Ercan · @ercankeskinx](https://x.com/ercankeskinx)** | Sky Gradient Palettes 的竖向渐变、百分比刻度、HEX 色标与色块胶囊 / Gradients, scales, hex stops and swatches |
+| **[百草净华NXD](https://www.bilibili.com/video/BV1ozYX6wE64/)** | 《黑洞v3版》中的引力透镜与吸积盘 / Lensing and accretion disk lighting |
+| **[XboxNahida](https://github.com/XboxNahida/ghostty-blackhole-main)** | Ghostty Blackhole 的空闲触发与手动召唤 / Idle and manual triggers for a wandering black hole |
+| **[Gravity Journey](https://gravity-journey-d8frjj7e4075568c-1486766805.tcloudbaseapp.com/)** | 光圈揭幕、天体轨迹、仪表标记与 WebGL 降级 / Aperture reveal, orbital curves, instrument markers and fallback design |
 
 ### 科学、技术与交互参考 · Science, technology and interaction
 
 - **宿主与协议 / Host and protocol**　OpenAI ChatGPT / Codex Desktop。Mirage 通过本机 Chrome DevTools Protocol（`127.0.0.1:9222`）挂载界面，不改动安装文件。 / Mirage attaches at runtime over local CDP and leaves the installed app untouched.
 - **天体与轨道 / Celestial references**　JWST 深空影像中的电离星云色彩、M31 仙女座星系的旋涡结构，以及 Moore 与 Chenciner–Montgomery 研究的三体「8 字形」周期轨道。 / JWST nebula palettes, the spiral structure of M31 and the figure-eight three-body choreography studied by Moore and Chenciner–Montgomery.
 - **桌面交互 / Desktop interaction**　Raycast 的分层命令面板启发了独立预览页的二级菜单。visionOS 的空间层次启发了三层景深。 / Raycast inspired the preview’s nested commands, and visionOS inspired the three depth planes.
-- **光学与动效 / Optics and motion**　《UI 设计 5.0 / 7.0》中的液态玻璃 RGB 色散（`1.12 / 1.00 / 0.88`）、长虹压纹扫光、三次贝塞尔光流与 153 颗磁力微点向量场。 / Glass dispersion, fluted highlights, cubic Bézier light paths and a 153-point vector field. 这些数字描述的是参考设计。 / The figures describe the reference designs.
 
 ### 图形来源 · Graphic source
 
@@ -120,10 +146,19 @@ The desktop player relies on AutoWatch for on-demand local playback. The 186-sec
 
 本仓库仅含内置影片《来时路 · 历史回声》，不含宣传片。The only video bundled here is The Way We Came · Echoes.
 
+## 使用许可 · License
+
+本项目的原创代码按 [MIT 许可证](LICENSE) 发布。你可以免费下载、使用、修改、再发布及商用，分发副本或实质性部分时须保留版权及许可声明。
+
+- **影片和音乐**　内置《来时路 · 历史回声》及其配乐可随本项目下载并在本地播放，不在代码的 MIT 授权范围内。其他用途请另行取得相应许可。
+- **第三方素材和品牌**　上文列出的影像、数据、图标、商标及引文归各自权利人，适用各自的使用条件。鸣谢不代表原作者或机构参与或背书。
+
+Original Mirage code is available under the [MIT License](LICENSE). You may use, modify, redistribute and sell that code while retaining the copyright and permission notices. The bundled film *The Way We Came · Echoes* and its score may be downloaded with the project for local playback. They are excluded from the code license. Other uses require separate permission. Third-party images, data, icons, marks and quotations remain subject to their respective terms. Credits do not imply endorsement.
+
 ## 演示与独立声明 · Demo and independent project notice
 
 独立舞台的会话为虚构示例，可离线逐帧渲染。正式视频工程与输出单独管理。发布源码时请排除 `work/`、本机日志、截图与临时文件。
 
-Mirage 是独立社区项目，与 OpenAI 无隶属、合作或官方背书关系。运行时皮肤不修改官方安装文件，可卸载。开源协议尚未选定，本版未附代码授权协议。
+Mirage 是独立社区项目，与 OpenAI 无隶属、合作或官方背书关系。运行时皮肤不修改官方安装文件，可卸载。
 
-The offline stage uses fictional conversations. Production footage and personal captures stay outside the release. Mirage is an independent community project, unaffiliated with and not endorsed by OpenAI. The skin is reversible and leaves installed application files unchanged. A source license has yet to be selected.
+The offline stage uses fictional conversations. Production footage and personal captures stay outside the release. Mirage is an independent community project, unaffiliated with and not endorsed by OpenAI. The skin is reversible and leaves installed application files unchanged.
