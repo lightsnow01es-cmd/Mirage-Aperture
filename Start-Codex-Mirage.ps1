@@ -1,4 +1,4 @@
-﻿# Mirage v1.8.27: launch the installed Codex and apply the bundled injector.
+﻿# Mirage v2.0.0: launch the installed Codex and apply the bundled injector.
 $ErrorActionPreference = 'Stop'
 $mirageRoot = $PSScriptRoot
 
@@ -11,7 +11,7 @@ function Get-CodexMainProcesses {
 
 try {
     $injector = Join-Path $mirageRoot 'inject.js'
-    foreach ($relativeFile in @('inject.js', 'assets\mirage-observatory-glass.css', 'assets\mirage-astrophysics-engine.js', 'assets\mirage-codex-bridge.js')) {
+    foreach ($relativeFile in @('inject.js', 'assets\mirage-observatory-glass.css', 'assets\mirage-astrophysics-engine.js', 'assets\mirage-first-light.js', 'assets\mirage-codex-bridge.js')) {
         if (-not (Test-Path -LiteralPath (Join-Path $mirageRoot $relativeFile) -PathType Leaf)) {
             throw "整合包缺少文件：$relativeFile。请保留启动脚本与整合包的目录结构。"
         }

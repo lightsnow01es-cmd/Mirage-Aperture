@@ -1,6 +1,6 @@
 # Mirage · Aperture 隙光
 
-**v1.8.27**　·　自然科学院 · 深空架构研究所　·　ANS · DSAI
+**v2.0.0**　·　自然科学院 · 深空架构研究所　·　ANS · DSAI
 
 *A Gift to ChatGPT & Codex*
 
@@ -17,6 +17,50 @@ Extract the **entire ZIP** and open `index.html` in a WebGL2 browser. The standa
 > 在当前 Mirage 目录核对 README、Node.js 和本机 Windows 版 Codex。不要关闭、强杀或重启当前宿主，不要改安装文件。若本机 Codex 已在 127.0.0.1:9222 提供调试接口，核实端口属于它后运行 `node inject.js --on` 和 `node inject.js --verify`，确认画布、样式和宿主皮肤均已挂载。若 Codex 尚未启动，使用 `Start-Codex-Mirage.bat` 启动后验证。若正在运行但没有调试端口，请保留当前工作，告诉我怎样在下次冷启动时启用。默认不添加开机自启。
 
 > In this extracted Mirage folder, check Node.js and the Windows Codex desktop app. Leave running sessions and installed files untouched. If Codex owns the local debugging endpoint at 127.0.0.1:9222, run `node inject.js --on` followed by `node inject.js --verify`. Confirm that the canvas, styles and host skin are present. If Codex is closed, use `Start-Codex-Mirage.bat` and verify. If it is running without the endpoint, explain how to enable Mirage at the next cold start. Do not enable automatic startup by default.
+
+## 更新日志 · Changelog
+
+### v2.0.0
+
+- **Luna 月球定型**：默认呈现冷调阴灰白月色与高频岩石肌理、1600+ 多尺度微坑与柔和溅射纹；每次切换约 15% 概率触发 NASA 增强色蓝橙矿物彩蛋（支持 `?mineral=1` 手动预览）。
+- **Astra · Cluster 纯白水波星团**：去除糊芯厚雾，改为 18 层黄金角同心驻波星环 + 针尖碎钻星点，叠加双频 3D 水波荡漾与波峰微芒。
+- **Terra 地球 & Sol 太阳精修**：柔化 Terra 气旋雨带、收紧陆地点阵黑缝并微提夜灯亮度；Sol 光球升级为炽白金内核与致密对流米粒。
+- **隙光转场 v2.0.0（编译行 + 元素分解重排）**：完整版延长至 `3.4 s`（4.2 s 内连切走 `1.35 s` 快速版）；旧星体按水平源码行纹分解，三栏源码墙分栏视差级联显影，目标天体核心物理公式于呼吸留白区点亮后逐字错峰沿二次贝塞尔曲线汇入新天体。
+- **流畅度与预热**：启动与打开观测台后空闲分片预热 6 组天体粒子云与源码纹理，彻底消除冷切换 >25 ms 卡顿尖刺；仅在转场期间解锁原生高刷（最高 120 fps），平时保持 60 fps 省电。
+
+### v1.8.29
+
+**界面与可读性**
+
+- **字号与对比度**　统一 10 / 11 / 12 / 13 / 14 / 15px 六级字号体系，提升三级文字与次级说明的对比度，会话阅读带增加暗底，中文字体回退栈更稳定。
+- **图标与标签**　放大镜与齿轮改为线性 SVG 图标，快捷键提示统一为 `<kbd>Alt M</kbd>` 样式，列表勾选与徽标对齐修正。
+- **减少透明**　新增 `prefers-reduced-transparency: reduce` 适配，在系统要求降低透明效果时自动改用不透明面板。
+- **转场界面联动**　切换天体时前三拍界面同步切为黑白极简（CSS 变量切换，不使用祖先滤镜），第四拍随新天体复色平滑插值回目标主题色；转场结束、跳过或中途连切时彻底清理黑白状态。
+
+**有序粒子天体仿真**
+
+- **Sol 太阳**　光球改为有序斐波那契晶格并叠加有机对流米粒与超米粒调制；南北双极黑子群含本影、半影丝与环状排列；日冕改为偶极磁力线 `r = L·cos²λ` 冕盔流线、极区开放流束与 Hα 日珥拱；保留差速自转与临边昏暗。
+- **Terra 地球**　内嵌 720×360 真实地理数据（Natural Earth 海岸线与生态地形色带），统一正立球坐标系并加入球体几何深度遮罩，消除上半球黑麻点与大陆穿孔；云层按纬度环流带漂移并含对数螺旋气旋；新增 60 城细微夜景与干线光带、薄壳大气临边增亮。
+- **Luna 月球**　两级 3D 域扭曲打碎月海轮廓，高钛海为极深钴靛蓝、低钛海与高地走暖铜赭石；481 个坑（4 命名 + 480 幂律微坑）由坑底压暗、坑壁切向坡度明暗与 3% 同色系细坑沿表达立体浮雕，不再有平涂白圈；四座年轻坑的霜白喷溅改为独立加性粉尘层，角向 fBm 羽状晕取代车轮辐条；保留 120 秒动态月相（减少动态效果时固定 0.72π 盈凸月）、240 秒自转、Lommel–Seeliger 反射与满月防过曝。
+- **Astra 旋涡星系**　`astra` 与 `astra-omni` 采用 Lin–Shu 密度波对数螺线旋涡，顶点着色器按轨道相位实时染出蓝/粉密度波与沿臂成团的 H-II 结，核球为丝绒暖金 Sérsic 扁椭球，尘埃为暖深棕软带；场景缓冲升级为 RGBA16F HDR 并配合 Bloom 与 ACES 合成。
+- **Astra 球状星团**　`astra-cluster` 采用 Plummer 密度剖面与质量分层，按赫罗图设色（主序暖白、红巨星琥珀橙、水平支蓝白与核心蓝离散星）。
+- **Omni 与其余形态**　万象总览保留双焦点（右上 M31 银心 + 左下太阳系）与全息铭文；彩虹星云、星冕与公式投影、黑洞引力透镜逻辑保持。
+- **隙光四拍转场**　总时长 2050 ms（Astra 同天体形态切换 1650 ms）：① 极简黑白 ② 源码墙显影（五套物理着色器源码三栏排版）③ 引力水波折射 ④ 八态专属位置与色彩觉醒——Luna 破晓弦弧横扫、Terra 大气临边环抱向心浸润、Sol 日核径向爆发、Astra M31 银心沿双旋臂旋出、Cluster 阶梯闪烁扩散、Rainbow 棱镜扇形扫掠、Crown 天顶双翼天弧流淌、Omni 双焦点网格共振。黑白代码态中途连切自 p = 0.30 重激发；`prefers-reduced-motion`、流速为 0 或影片播放时直接切换。
+- **无障碍与可复现**　减少动态效果下粒子动画时间固定为 0、月相固定 0.72π；`?freeze=<秒>` 冻结验收时辅助时钟与 CSS 动画全部停用，同一 URL 两次刷新截图逐像素一致；四档画质粒子总数严格对应 12 / 16 / 19.5 / 30 万，未用槽位 alpha 与尺寸归零；`?transit=<0..1>&from=<body>` 可定格任意一拍。
+
+### v1.8.28
+
+- **独立预览外壳**　补齐命令面板、下拉刷新、套索框选、分栏拖拽把手与宽度徽标的样式；修复页面纵向溢出与底部提示被裁切的问题；侧栏会话列表改为三列网格，标题正确省略、勾选标记归位。
+- **命令面板**　支持 ↑↓ / Home / End 选择、Enter 执行、Backspace 返回上一级、Esc 关闭并恢复焦点；新增筛选空状态与「打开 3D 选星台 / 重播初光 / 新建会话」入口；移除搜索按钮的重复事件绑定。
+- **分栏与套索**　拖拽宽度精确跟随指针，支持键盘方向键、双击复位并记忆宽度；套索拖拽结束后不再误切会话，普通点击会清除框选。
+- **状态同步**　推理按钮文案随当前推理强度更新；复制按钮的计时器不再叠加；消息发送使用安全 DOM 构建。
+- **渲染引擎**　启动前在临时 WebGL2 上下文探测着色器编译，失败时回退 2D；移除 WebGL 路径中未使用的 2D 图像缓冲，降低高 DPI 下的内存占用。
+- **注入器与启动器**　无参数运行时直接输出用法；校验 `--body` 取值；零依赖 WebSocket 客户端正确回复 ping；错误信息使用实际端口；启动脚本补查 `assets/mirage-first-light.js`。
+- **桥接层**　校验 `MIRAGE_BODY`；胶囊内容只在首次挂载时构建；画布 `setPointerCapture` 增加异常保护。
+
+### v1.8.27
+
+- 运行时皮肤、观测台抽屉、3D 星图、星冕、三体徽标、初光与《来时路 · 历史回声》影片。
 
 ## 运行与还原 · Run and revert
 
@@ -47,7 +91,8 @@ The desktop integration uses Windows, Node.js and WebGL2. The development machin
 | **星图** · Alt+S | 全屏星图，支持拖动、滚轮缩放。Explore the atlas by dragging and zooming. |
 | 双击右键 / Double right-click | 召唤或收起漫游黑洞。Esc 退出。Toggle the wandering black hole. Press Esc to dismiss. |
 | 双击空白处 / Double-click empty space | Omni 展开推导，GPT-6.3 Astra 召唤星冕或重播星芒。Show Omni derivations or replay the GPT-6.3 Astra flare. |
-| Ctrl+K | **仅独立预览页**的命令面板。Command menu on the **offline stage only**. |
+| Ctrl+K | **仅独立预览页**的命令面板：↑↓ 选择、Enter 执行、Backspace 返回、Esc 关闭。Command menu on the **offline stage only**, with full keyboard navigation. |
+| Alt+N | **仅独立预览页**：新建会话并聚焦输入框。New chat on the **offline stage only**. |
 
 Luna（月华）、Terra（星海）、Sol（日冕）、Astra（黑曜）与 Omni（万象）可跟随宿主模型或独立锁定。Mirage 的视觉选择不会替你更换聊天模型。Terra 默认随机显示 1–5 颗卫星，可手动调整到 1–25 颗。Omni 从 525 条跨学科公式与符号中轮换投影。
 
@@ -55,11 +100,11 @@ Astra 有 **M31 旋涡、白色星团、五彩星云、星冕** 四态。支持 
 
 Choose Luna, Terra, Sol, Astra or Omni. Follow the host model or lock the visuals independently. Astra cycles through **M31, White Cluster, Multicolour Nebula and Crown**. GPT-6.3 Astra supports Crown, which stays visible until the appearance changes. Terra supports 1–25 satellites. Omni draws from 525 formulas and symbols.
 
-### 轨道迁移 · Orbital Shift
+### 隙光转场 · Orbital Shift
 
-切换天体时，旧天体沿弧线散开，新天体在约 1.4 秒内汇聚。Astra 形态间的过渡约 0.8 秒。只改推理强度时，胶囊提示变化，天空保持原状。减少动态效果、流速为零或播放影片时跳过迁移。
+切换天体时先收束为极简黑白与满屏源码墙，经引力水波折射后在新天体专属位置与色彩中复色，全程约 2.05 秒；Astra 四种形态之间约 1.65 秒。黑白代码态中途再切天体时平滑改换目标并从水波拍重新激发；只改推理强度时胶囊提示变化，天空保持原状。减少动态效果、流速为零或播放影片时直接切换。
 
-The sky transitions between bodies in about 1.4 seconds, or 0.8 seconds between Astra forms. Reasoning changes only affect the controls. Reduced motion, zero speed and film playback skip the transition.
+The sky folds into monochrome code, ripples and then re-ignites in the new body's colours over about 2.05 seconds, or 1.65 seconds between Astra forms. Switching again during the monochrome beat retargets the wave smoothly. Reasoning changes only affect the controls. Reduced motion, zero speed and film playback switch immediately.
 
 ### 初光 · First Light
 

@@ -34,21 +34,47 @@ try {
     Add-Type -ReferencedAssemblies System.Windows.Forms -TypeDefinition @"
 using System;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Windows.Forms;
 
 public static class MirageLaunchWindow {
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
+    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr hwnd);
+    [DllImport("user32.dll")] static extern bool IsWindowEnabled(IntPtr hwnd);
+    [DllImport("user32.dll")] static extern bool IsIconic(IntPtr hwnd);
+    [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr hwnd, uint cmd);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetClassName(IntPtr hwnd, StringBuilder name, int size);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern IntPtr SendMessageTimeout(
+        IntPtr hwnd, uint message, IntPtr wParam, IntPtr lParam, uint flags, uint timeout, out UIntPtr result);
     [DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
     [DllImport("user32.dll")] static extern bool GetLastInputInfo(ref LastInput info);
     [StructLayout(LayoutKind.Sequential)] struct LastInput { public uint size, tick; }
-    public static bool IsForeground(IntPtr hwnd, uint pid) {
+    // Electron can have several top-level windows during boot. Probe the one
+    // actually in front, not the first window returned by Process.MainWindowHandle.
+    public static IntPtr ForegroundFor(uint pid) {
+        IntPtr hwnd = GetForegroundWindow();
         uint owner;
-        return hwnd != IntPtr.Zero && GetForegroundWindow() == hwnd &&
-            GetWindowThreadProcessId(hwnd, out owner) != 0 && owner == pid;
+        if (hwnd == IntPtr.Zero || GetWindowThreadProcessId(hwnd, out owner) == 0 || owner != pid)
+            return IntPtr.Zero;
+        return hwnd;
+    }
+    public static string CheckWindow(IntPtr hwnd, uint pid) {
+        if (hwnd == IntPtr.Zero || ForegroundFor(pid) != hwnd) return "waiting for foreground";
+        if (!IsWindowVisible(hwnd) || !IsWindowEnabled(hwnd) || IsIconic(hwnd) ||
+            GetWindow(hwnd, 4) != IntPtr.Zero) return "waiting for a visible unowned window";
+        var name = new StringBuilder(128);
+        if (GetClassName(hwnd, name, name.Capacity) == 0 || name.ToString() != "Chrome_WidgetWin_1")
+            return "waiting for the desktop window";
+        // Bound WM_NULL to 120 ms so a busy startup cannot use up the 15 s guard.
+        UIntPtr result;
+        if (SendMessageTimeout(hwnd, 0, IntPtr.Zero, IntPtr.Zero, 2, 120, out result) == IntPtr.Zero)
+            return "waiting for window response";
+        return ForegroundFor(pid) == hwnd ? "ready" : "foreground changed";
     }
     public static string RequestQuit(IntPtr hwnd, uint pid, DateTime started) {
-        if (!IsForeground(hwnd, pid)) return "window is not foreground";
+        string state = CheckWindow(hwnd, pid);
+        if (state != "ready") return state;
         var li = new LastInput { size = 8 };
         if (!GetLastInputInfo(ref li)) return "input state unavailable";
         uint idle = unchecked((uint)Environment.TickCount - li.tick);
@@ -58,7 +84,7 @@ public static class MirageLaunchWindow {
             if (GetAsyncKeyState(key) < 0) return "input still held";
         double age = (DateTime.Now - started).TotalSeconds;
         if (age < 0 || age >= 15) return "session protected";
-        if (!IsForeground(hwnd,pid)) return "foreground changed";
+        if (ForegroundFor(pid) != hwnd) return "foreground changed";
         // Normal app quit, once per cold launch. Never answer a confirmation.
         SendKeys.SendWait("^q");
         return "requested";
@@ -106,6 +132,7 @@ public static class MirageLaunchWindow {
 
     function Get-CodexMains {
         @(Get-CimInstance Win32_Process -Filter "Name = 'ChatGPT.exe'" | Where-Object {
+            $_.SessionId -eq $watchSession -and
             $_.ExecutablePath -like "$env:ProgramFiles\WindowsApps\OpenAI.Codex_*\app\ChatGPT.exe" -and
             $_.CommandLine -notmatch '(?:^|\s)--type(?:=|\s)'
         })
@@ -154,17 +181,26 @@ public static class MirageLaunchWindow {
             Write-WatchLog "$prefix identity or session changed; skipping."
             return $false
         }
-        $window = $proc.MainWindowHandle
-        if (-not [MirageLaunchWindow]::IsForeground($window, $id) -or -not $proc.Responding) {
-            Write-WatchLog "$prefix waiting for a responsive foreground window."
+        $window = [MirageLaunchWindow]::ForegroundFor($id)
+        $state = [MirageLaunchWindow]::CheckWindow($window, $id)
+        if ($state -ne 'ready') {
+            Write-WatchLog "$prefix $state."
             return $false
         }
-        Start-Sleep -Milliseconds 550
+        # Recheck focus during the stability interval, including near the deadline.
+        for ($i = 0; $i -lt 5; $i++) {
+            Start-Sleep -Milliseconds 110
+            if ([MirageLaunchWindow]::ForegroundFor($id) -ne $window) {
+                Write-WatchLog "$prefix foreground changed during startup."
+                return $false
+            }
+        }
         $current = @(Get-CodexMains)
         $proc.Refresh()
         if ($current.Count -ne 1 -or $current[0].ProcessId -ne $id -or $proc.HasExited -or
-            $proc.MainWindowHandle -ne $window -or -not $proc.Responding -or (Test-MiragePortBusy)) {
-            Write-WatchLog "$prefix window or listener changed; no quit sent."
+            $current[0].CreationDate -ne $Main.CreationDate -or $current[0].CommandLine -ne $Main.CommandLine -or
+            $current[0].ExecutablePath -ne $Main.ExecutablePath -or (Test-MiragePortBusy)) {
+            Write-WatchLog "$prefix process or listener changed; no quit sent."
             return $false
         }
         $result = [MirageLaunchWindow]::RequestQuit($window, $id, $started)
@@ -264,7 +300,7 @@ public static class MirageLaunchWindow {
                         Write-WatchLog "Multiple sessions or restart already attempted for PID=$($main.ProcessId); skipping."
                     } else {
                         if (-not (Request-FreshCodexExit $main)) {
-                            Start-Sleep -Milliseconds 350
+                            Start-Sleep -Milliseconds 160
                             continue
                         }
                         # Package alias follows Store updates. Launch the visible app only.

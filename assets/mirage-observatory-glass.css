@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mirage v1.8.27 "Aperture" — 精密光学玻璃层 (Quiet Luxury / Smoked Obsidian)
+   Mirage v2.0.0 "Aperture" — 精密光学玻璃层 (Quiet Luxury / Smoked Obsidian)
    --------------------------------------------------------------------------
    设计原则：克制、中性黑曜石烟熏玻璃、微米级 1px 切边高光、无霓虹溢光。
      L0  wallpaper   深空或本地底衬
@@ -22,11 +22,12 @@
 
   --mx-text: #eceef2;
   --mx-text-2: #a0a6b4;
-  --mx-text-3: #686e7c;
+  --mx-text-3: #8a91a0;
 
   --mx-accent: #a78bfa;
   --mx-accent-rgb: 167, 139, 250;
   --mx-accent-2: #7dd3fc;
+  /* 强调色规则：金色 --mx-gold 只用于 Astra 星冕与初光；普通按钮统一使用 --mx-accent。 */
   --mx-gold: #f6c46f;
 
   --mx-blur: 28px;
@@ -37,7 +38,7 @@
   --mx-py: 0.25;
   --mx-int: 0;
 
-  --mx-font: "Inter", "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mx-font: "Inter", "SF Pro Text", "Segoe UI Variable Text", "Microsoft YaHei UI", "PingFang SC", "HarmonyOS Sans SC", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mx-mono: "JetBrains Mono", "Cascadia Code", "SF Mono", Consolas, monospace;
 
   --mx-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -222,10 +223,8 @@ html.mirage-v18 body {
   gap: 4px;
   padding: 4px;
   border-radius: 999px;
-  background: rgba(14, 15, 19, 0.72);
+  background: rgba(14, 15, 19, 0.96);
   border: 1px solid rgba(255, 255, 255, 0.11);
-  backdrop-filter: blur(28px) saturate(125%);
-  -webkit-backdrop-filter: blur(28px) saturate(125%);
   box-shadow:
     0 10px 32px rgba(0, 0, 0, 0.48),
     inset 0 1px 0 rgba(255, 255, 255, 0.10);
@@ -366,7 +365,7 @@ html.mirage-v18 body {
   white-space: nowrap;
   pointer-events: none;
   font-family: var(--mx-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   color: rgba(236, 238, 242, 0.58);
   letter-spacing: 0.03em;
 }
@@ -466,7 +465,7 @@ html.mirage-v18 body {
 
 .mirage-card-scene {
   font-family: var(--mx-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.02em;
   color: var(--mx-text-2);
   padding-top: 6px;
@@ -511,7 +510,7 @@ html.mirage-v18 body {
   display: flex;
   justify-content: space-between;
   font-family: var(--mx-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--mx-text-3);
 }
 
@@ -564,12 +563,10 @@ html.mirage-v18 body {
   width: max-content;
   white-space: nowrap;
   border-radius: 999px;
-  background: rgba(12, 13, 17, 0.84);
+  background: rgba(14, 15, 19, 0.96);
   border: 1px solid var(--mx-hairline-strong);
-  backdrop-filter: blur(24px) saturate(125%);
-  -webkit-backdrop-filter: blur(24px) saturate(125%);
   font-family: var(--mx-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   color: var(--mx-text-2);
   box-shadow: 0 16px 44px rgba(0, 0, 0, 0.56);
@@ -605,6 +602,15 @@ html.mirage-v18 body {
   }
   .mirage-subpixel-grain { animation: none; }
   #mirage-wallpaper-layer video { display: none; }
+}
+
+/* 2.6 冻结验收：?freeze= 模式下彻底停用 CSS 动画与过渡，保证可复现截图逐像素一致 */
+html[data-mx-freeze="1"] *,
+html[data-mx-freeze="1"] *::before,
+html[data-mx-freeze="1"] *::after {
+  animation: none !important;
+  transition: none !important;
+  caret-color: transparent !important;
 }
 
 @media (prefers-contrast: more) {
@@ -650,9 +656,7 @@ html.mirage-host-skin .mirage-model-capsule {
   line-height: 1.4;
   white-space: nowrap;
   border: 1px solid rgba(var(--mx-accent-rgb), 0.18);
-  background: rgba(12, 13, 20, 0.26);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(14, 15, 19, 0.96);
   pointer-events: auto;
   -webkit-app-region: no-drag;
 }
@@ -764,7 +768,7 @@ html.mirage-v18.mirage-host-skin {
   --color-background-primary: transparent !important;
   --text-primary: #eceef2 !important;
   --text-secondary: #a0a6b4 !important;
-  --text-tertiary: #686e7c !important;
+  --text-tertiary: #8a91a0 !important;
   --border-light: rgba(255, 255, 255, 0.09) !important;
   --border-medium: rgba(255, 255, 255, 0.14) !important;
 }
@@ -806,13 +810,12 @@ html.mirage-v18.mirage-host-skin [data-testid="composer-background"] {
 }
 
 html.mirage-v18.mirage-host-skin [data-message-author-role="user"] > div {
-  background-color: rgba(255, 255, 255, 0.065) !important;
+  background-color: rgba(20, 21, 26, 0.82) !important;
   border: 1px solid rgba(255, 255, 255, 0.10) !important;
-  backdrop-filter: blur(18px) saturate(120%) !important;
 }
 
 html.mirage-v18.mirage-host-skin pre {
-  background-color: rgba(10, 11, 15, 0.72) !important;
+  background-color: rgba(10, 11, 15, 0.92) !important;
   border: 1px solid rgba(255, 255, 255, 0.09) !important;
 }
 
@@ -825,8 +828,7 @@ html.mirage-v18.mirage-host-skin [role="dialog"]:not(#mirage-deck-drawer) {
   z-index: 80 !important;
 }
 html.mirage-v18.mirage-host-skin [data-radix-popper-content-wrapper] > div {
-  background-color: rgba(14, 15, 20, 0.94) !important;
-  backdrop-filter: blur(26px) saturate(120%) !important;
+  background-color: rgba(14, 15, 20, 0.97) !important;
   border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
@@ -859,12 +861,17 @@ html.mirage-v18.mirage-host-skin #root [data-app-shell-left-panel-appearance] na
   -webkit-backdrop-filter: none !important;
 }
 
-html.mirage-v18.mirage-host-skin #root [data-composer-surface-variant],
-html.mirage-v18.mirage-host-skin #root [data-user-message-bubble] {
+html.mirage-v18.mirage-host-skin #root [data-composer-surface-variant] {
   background-color: var(--mx-card) !important;
   background-image: none !important;
   backdrop-filter: blur(22px) saturate(125%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(125%) !important;
+  border-color: var(--mx-hairline) !important;
+  color: var(--mx-text) !important;
+}
+html.mirage-v18.mirage-host-skin #root [data-user-message-bubble] {
+  background-color: var(--mx-card) !important;
+  background-image: none !important;
   border-color: var(--mx-hairline) !important;
   color: var(--mx-text) !important;
 }
@@ -1092,7 +1099,7 @@ html.mirage-v18[data-mx-theme="luna-silver"] {
   --mx-hairline-strong: rgba(203, 222, 255, 0.24);
   --mx-text: #eef3fb;
   --mx-text-2: #a5b4cf;
-  --mx-text-3: #6c7b96;
+  --mx-text-3: #93a6c6;
   --mx-blur: 26px;
 }
 
@@ -1107,7 +1114,7 @@ html.mirage-v18[data-mx-theme="terra-azure"] {
   --mx-hairline-strong: rgba(52, 211, 153, 0.24);
   --mx-text: #eaf4f8;
   --mx-text-2: #9ab9c9;
-  --mx-text-3: #628091;
+  --mx-text-3: #8fb4c6;
   --mx-blur: 28px;
 }
 
@@ -1122,7 +1129,7 @@ html.mirage-v18[data-mx-theme="sol-amber"] {
   --mx-hairline-strong: rgba(251, 191, 36, 0.25);
   --mx-text: #f5efe6;
   --mx-text-2: #c5b6a2;
-  --mx-text-3: #8a7b68;
+  --mx-text-3: #a99a86;
   --mx-blur: 28px;
 }
 
@@ -1178,7 +1185,7 @@ html.mirage-v18.mirage-host-skin[data-mx-theme="sol-amber"] {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid var(--mx-hairline);
   font-family: var(--mx-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--mx-text-3);
   font-variant-numeric: tabular-nums;
 }
@@ -1207,8 +1214,6 @@ html.mirage-v18.mirage-host-skin[data-mx-theme="sol-amber"] {
     rgba(0, 0, 0, 0.14) 10px,
     rgba(255, 255, 255, 0.03) 14px
   );
-  backdrop-filter: blur(6px) saturate(140%);
-  -webkit-backdrop-filter: blur(6px) saturate(140%);
   border-left: 1px solid rgba(255, 255, 255, 0.14);
   border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -1248,9 +1253,7 @@ html.mirage-v18.mirage-host-skin nav:has(> [data-thread-user-message-navigation-
   width: 22px;
   padding: 6px 0;
   border-radius: 999px;
-  background: rgba(12, 13, 20, 0.45) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
+  background: rgba(14, 15, 19, 0.96) !important;
   border: 1px solid rgba(255, 255, 255, 0.10) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
   overflow: hidden;
@@ -1394,7 +1397,7 @@ html.mirage-v18.mirage-host-skin .mirage-running-celestial[data-body="luna"] .mi
   justify-content: space-between;
   align-items: center;
   font-family: var(--mx-mono);
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--mx-text-2);
 }
 
@@ -1430,7 +1433,7 @@ html.mirage-v18.mirage-host-skin .mirage-running-celestial[data-body="luna"] .mi
 }
 .mirage-ans-head > span:last-child {
   color: var(--mx-text-3);
-  font-size: 9.5px;
+  font-size: 10px;
   flex: none;
 }
 
@@ -1448,7 +1451,7 @@ html.mirage-v18.mirage-host-skin .mirage-ans-watermark {
   gap: 7px;
   pointer-events: none;
   font-family: var(--mx-mono);
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   color: rgba(236, 238, 242, 0.24);
   user-select: none;
@@ -1503,14 +1506,14 @@ html.mirage-v18.mirage-host-skin .mirage-ans-watermark {
   opacity: 0;
 }
 .mirage-boot-cn {
-  font-size: 11.5px;
+  font-size: 12px;
   letter-spacing: 0.28em;
   color: rgba(236, 238, 242, 0.72);
   font-weight: 400;
 }
 .mirage-boot-en {
   font-family: var(--mx-mono);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.34em;
   color: rgba(var(--mx-accent-rgb), 0.62);
 }
@@ -1566,8 +1569,8 @@ html.mirage-v18.mirage-host-skin :is([data-composer-surface-variant],[data-testi
   -webkit-backdrop-filter: blur(18px) saturate(120%) !important;
 }
 html.mirage-v18.mirage-host-skin pre {
-  backdrop-filter: blur(12px) saturate(110%) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(110%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* Compact ChatGPT controls stay outside the native input/disclaimer flow. */
@@ -1661,3 +1664,53 @@ dialog.mx-journey::backdrop {background:transparent}
   filter:drop-shadow(0 0 4px currentColor);pointer-events:none;
 }
 
+/* 减少透明度：主面板与浮层改用高不透明深色底，不再叠加模糊 */
+@media (prefers-reduced-transparency: reduce) {
+  html.mirage-v18,
+  html.mirage-v18[data-mx-theme] {
+    --mx-pane: rgba(8, 9, 12, 0.96);
+    --mx-pane-deep: rgba(4, 5, 7, 0.98);
+    --mx-card: rgba(15, 16, 20, 0.96);
+    --mx-card-hi: rgba(24, 26, 32, 0.98);
+  }
+  html.mirage-v18 :is(.mx-sidebar, .mx-composer, .mirage-deck-drawer, .mx-cmd-backdrop, .mx-cmd-panel, .mirage-observatory-bar, .mirage-atlas-hud),
+  html.mirage-v18.mirage-host-skin :is([data-testid="history-sidebar"], [class*="bg-token-sidebar-surface"], form[data-type="unified-composer"], [data-testid="composer-background"], [data-composer-surface-variant], [data-mirage-sidebar-glass="true"]) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   2.8 隙光四拍转场 · 界面黑白极简化
+   仅通过 CSS 变量与小型图形替换实现；严禁在 html / body / .mx-app 上使用
+   filter: grayscale()/saturate()（会新建包含块，破坏 position:fixed 抽屉与毛玻璃）。
+   ========================================================================== */
+html[data-mx-mono="1"] {
+  --mx-accent: #e8ebf2;
+  --mx-accent-rgb: 232, 235, 242;
+  --mx-accent-2: #c9ced9;
+  --mx-gold: #e4e7ee;
+  --mx-flight-rgb: 232, 235, 242;
+}
+html[data-mx-mono="1"] .mx-brand-mark,
+html[data-mx-mono="1"] .mx-brand-mark svg { color: #e8ebf2 !important; }
+html[data-mx-mono="1"] .mirage-running-celestial,
+html[data-mx-mono="1"] .mirage-running-celestial[data-body] { color: #e8ebf2 !important; }
+html[data-mx-mono="1"] .mirage-running-celestial svg,
+html[data-mx-mono="1"] .mirage-running-celestial .mirage-celestial-motion { filter: grayscale(1) brightness(1.18); }
+html[data-mx-mono="1"] .mx-orbit-label { color: #e8ebf2; }
+
+/* 3.0 隙光转场第 ②–④ 拍：压暗界面正文与控件，让代码墙与编译行成为视觉主角 */
+.mx-sidebar, .mx-main, .mx-hud-pill,
+html.mirage-v18.mirage-host-skin main,
+html.mirage-v18.mirage-host-skin aside {
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-mx-transit-dim="1"] .mx-sidebar,
+html[data-mx-transit-dim="1"] .mx-main,
+html[data-mx-transit-dim="1"] .mx-hud-pill,
+html.mirage-v18.mirage-host-skin[data-mx-transit-dim="1"] main,
+html.mirage-v18.mirage-host-skin[data-mx-transit-dim="1"] aside {
+  opacity: 0.16 !important;
+}

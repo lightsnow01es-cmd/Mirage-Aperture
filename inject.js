@@ -1,5 +1,5 @@
 /**
- * Mirage v1.8.27 — 运行时注入器（Chrome DevTools Protocol · 零依赖稳定版）
+ * Mirage v2.0.0 — 运行时注入器（Chrome DevTools Protocol · 零依赖稳定版）
  * ---------------------------------------------------------------------------
  * 用途：把观测台皮肤稳定注入正在运行的 ChatGPT 桌面端 / Codex 混合渲染进程，
  *       不修改任何安装文件，完整可逆。
@@ -44,8 +44,8 @@ function readEndpoint(endpoint) {
         catch (e) { reject(new Error("CDP " + endpoint + " 解析失败: " + e.message)); }
       });
     });
-    req.on("timeout", () => { req.destroy(); reject(new Error("连接 CDP 9222 端口超时")); });
-    req.on("error", (e) => reject(new Error("无法连接 CDP 9222 端口: " + e.message)));
+    req.on("timeout", () => { req.destroy(); reject(new Error("连接 CDP " + PORT + " 端口超时")); });
+    req.on("error", (e) => reject(new Error("无法连接 CDP " + PORT + " 端口: " + e.message)));
   });
 }
 
@@ -161,24 +161,24 @@ function connectCDP(wsUrl) {
     let buf = Buffer.alloc(0);
     const timer = setTimeout(() => { sock.destroy(); reject(new Error("CDP 连接超时")); }, 8000);
 
-    function sendFrame(text) {
+    function sendFrame(text, opcode = 0x1) {
       const payload = Buffer.from(text, "utf8");
       const mask = crypto.randomBytes(4);
       let header;
       if (payload.length < 126) {
         header = Buffer.alloc(6);
-        header[0] = 0x81;
+        header[0] = 0x80 | opcode;
         header[1] = 0x80 | payload.length;
         mask.copy(header, 2);
       } else if (payload.length < 65536) {
         header = Buffer.alloc(8);
-        header[0] = 0x81;
+        header[0] = 0x80 | opcode;
         header[1] = 0x80 | 126;
         header.writeUInt16BE(payload.length, 2);
         mask.copy(header, 4);
       } else {
         header = Buffer.alloc(14);
-        header[0] = 0x81;
+        header[0] = 0x80 | opcode;
         header[1] = 0x80 | 127;
         header.writeBigUInt64BE(BigInt(payload.length), 2);
         mask.copy(header, 10);
@@ -207,7 +207,7 @@ function connectCDP(wsUrl) {
         const data = buf.subarray(off, off + len);
         buf = buf.subarray(off + len);
         if (opcode === 0x8) { sock.end(); return; }
-        if (opcode === 0x9) { /* ping -> ignore or pong */ continue; }
+        if (opcode === 0x9) { sendFrame(data.toString("utf8"), 0xA); continue; } // ping -> pong
         if (opcode === 0x1 || opcode === 0x0) {
           try {
             const msg = JSON.parse(data.toString("utf8"));
@@ -281,15 +281,19 @@ async function main() {
   const argv=process.argv.slice(2);
   const opt=name=>argv.find(a=>a.startsWith("--"+name+"="))?.slice(name.length+3);
   const has=name=>argv.includes("--"+name);
+  const mode=has("off")?"off":has("verify")?"verify":has("on")?"on":null;
+  if(!mode && !has("list")){console.log("用法：node inject.js --list | --on [--body=terra] | --verify | --off");return;}
+  const bodyOpt=opt("body")||opt("b");
+  if(bodyOpt && !["luna","terra","sun","astra","omni"].includes(bodyOpt)){
+    throw new Error("未知天体：" + bodyOpt + "（可选 luna / terra / sun / astra / omni）");
+  }
   const targets=await readEndpoint("/json/list");
   if(has("list")){
     targets.forEach(t=>console.log([t.type,JSON.stringify(t.title),t.url,targetKind(t)||"非聊天界面：跳过"].join(" | ")));
     return;
   }
   const selected=pickTargets(targets,opt("title"));
-  if(!selected.length)throw new Error("没有找到可注入的 Codex / ChatGPT 聊天界面，请确认 9222 端口和目标页面。");
-  const mode=has("off")?"off":has("verify")?"verify":has("on")?"on":null;
-  if(!mode){console.log("用法：node inject.js --list | --on [--body=terra] | --verify | --off");return;}
+  if(!selected.length)throw new Error("没有找到可注入的 Codex / ChatGPT 聊天界面，请确认 " + PORT + " 端口和目标页面。");
   // Verification must not read the gap between unmount and remount.
   const release = await acquireWriteLock();
   try {

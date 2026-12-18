@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mirage v1.8.27 "Aperture" — 玻璃层挂载 / 3D 坐标系天体矩阵 / 子版本选择
+   Mirage v2.0.0 "Aperture" — 玻璃层挂载 / 3D 坐标系天体矩阵 / 子版本选择
    --------------------------------------------------------------------------
    - 幂等挂载，可完整卸载（window.MirageUI.unmount），便于注入宿主后一键还原。
    - 观测台抽屉内置交互式 3D 平面坐标系：Astra 混合星云裹挟着整个坐标系，
@@ -9,7 +9,7 @@
 (function (global) {
   "use strict";
 
-  const VERSION = "1.8.27";
+  const VERSION = "2.0.0";
   const STORAGE_KEY = "mirage.codex.v18.prefs";
   const REASONING_LEVELS = ["low", "medium", "high", "xhigh"];
   const ASTRA_STYLES = ["m31", "cluster", "rainbow", "crown"];
@@ -640,7 +640,7 @@
     function armIdle() {
       clearTimeout(idle);
       idle = null;
-      if (destroyed || active || document.hidden || engine.taskRunning || engine.cinemaActive) return;
+      if (destroyed || active || document.hidden || engine.taskRunning || engine.cinemaActive || engine._frozen !== null) return;
       idle = setTimeout(() => {
         idle = null;
         if (performance.now() - lastInput >= IDLE_MS) start(true);
@@ -1071,7 +1071,7 @@
         priorCtx.drawImage(tbCanvas,0,0);
       }
       paletteKey = key;
-      assemblyStart = engine.motionClock - (skipIntro ? assemblyMs : 0);
+      assemblyStart = engine.motionClock - (skipIntro || engine._frozen !== null ? assemblyMs + 1 : 0);
       const omni = body === "omni";
       activeLogo=omni?instituteMask:logo;
       const astra = body === "astra";
@@ -1457,6 +1457,9 @@
 
     const docEl = document.documentElement;
     docEl.classList.add("mirage-v18");
+    // 2.6 冻结验收：停用全部 CSS 动画 / 过渡，保证同 URL 两次刷新 PNG 像素差为 0
+    const freezeMode = global.MIRAGE_FREEZE !== undefined && !isNaN(Number(global.MIRAGE_FREEZE));
+    if (freezeMode) docEl.setAttribute("data-mx-freeze", "1");
     const isStandalone = !!document.querySelector(".mx-shell");
     if (!isStandalone) docEl.classList.add("mirage-host-skin");
     let hostGuard = null;
@@ -1469,8 +1472,9 @@
     }
 
     const prefs = loadPrefs();
-    if (global.MIRAGE_BODY) prefs.body = global.MIRAGE_BODY;
     const profiles = global.MirageAstrophysics.CELESTIAL_PROFILES;
+    if (global.MIRAGE_BODY && profiles[global.MIRAGE_BODY]) prefs.body = global.MIRAGE_BODY;
+    if (global.MIRAGE_ASTRA_STYLE && ASTRA_STYLES.includes(global.MIRAGE_ASTRA_STYLE)) prefs.astraStyle = global.MIRAGE_ASTRA_STYLE;
 
     /* ---------- 图层 ---------- */
     const wallpaper = document.createElement("div");
@@ -1532,6 +1536,9 @@
     if (global.MIRAGE_FREEZE !== undefined && !isNaN(Number(global.MIRAGE_FREEZE))) {
       engineOpts.freezeTime = Number(global.MIRAGE_FREEZE);
     }
+    if (global.MIRAGE_TRANSIT && isFinite(Number(global.MIRAGE_TRANSIT.p))) {
+      engineOpts.transit = global.MIRAGE_TRANSIT;
+    }
     const engine = new global.MirageAstrophysics.MirageAstrophysicsEngine(canvas, engineOpts);
     global.__mirageEngine = engine;
     engine.setCelestialBody(prefs.body);
@@ -1542,6 +1549,12 @@
     if (engine.setSatelliteCount) engine.setSatelliteCount(prefs.satelliteCount || null);
     if (engine.setBlackHoleParams) engine.setBlackHoleParams({ scale: prefs.bhScale, lensing: prefs.bhLensing, diskGlow: prefs.bhDiskGlow, driftSpeed: prefs.bhDriftSpeed });
     engine.start();
+    // 转场定格验收：前三拍同步把界面切到黑白极简，第 ②–④ 拍压暗界面正文
+    if (global.MIRAGE_TRANSIT && isFinite(Number(global.MIRAGE_TRANSIT.p))) {
+      const tp = Number(global.MIRAGE_TRANSIT.p);
+      if (tp < 0.72) docEl.setAttribute("data-mx-mono", "1");
+      if (tp >= 0.08 && tp < 0.70) docEl.setAttribute("data-mx-transit-dim", "1");
+    }
 
     const threeBody = createThreeBodyFigure8(engine, () => prefs, isStandalone, canvas);
     const onVisibilityThreeBody = () => { if (!document.hidden) { syncHostControls(); threeBody.syncLayout(); threeBody.wake(); } };
@@ -1833,6 +1846,7 @@
       const label=flightNames[body] || ["04","ASTRA",forms[prefs.astraStyle]];
       const version=(lastNativeModelLabel?.match(/GPT[- ]?([0-9]+(?:\.[0-9]+)?)/i)?.[1] || (!lastNativeModelLabel?prefs.modelVersion:""));
       engine.orbitTo(tint,[...label,(version?version+"   ·   ":"")+prefs.reasoning.toUpperCase()]);
+      if (typeof intro !== "undefined") intro?.stop?.();
       pulseCapsule();
       const at=performance.now();
       const surfaces=[...new Set([drawer,modelCapsule,modelTrigger,
@@ -1841,26 +1855,37 @@
       const paint=color=>{
         accentNow=color;
         const value=color.join(",");
+        docEl.style.setProperty("--mx-accent-rgb",value);
+        docEl.style.setProperty("--mx-accent","rgb(var(--mx-accent-rgb))");
         for(const el of surfaces)el.style.setProperty("--mx-flight-rgb",value);
       };
+      // 2.8 四拍转场：第一~三拍界面同步黑白极简（CSS 变量切换，严禁祖先 filter），
+      // 第四拍 p ∈ [0.72, 0.99] 随星体复色平滑插值回目标天体主题色；结束/跳过时清理属性。
+      const MONO_RGB=[232,235,242];
+      docEl.setAttribute("data-mx-mono","1");
       endTint=()=>{
         cancelAnimationFrame(accentFrame);
+        docEl.removeAttribute("data-mx-mono");
+        docEl.removeAttribute("data-mx-transit-dim");
         for(const el of surfaces){
           el.removeAttribute("data-mx-tinting");
           el.style.removeProperty("--mx-flight-rgb");
         }
         endTint=()=>{};
       };
-      paint(start);
-      let prev=0;
+      paint(MONO_RGB);
+      let lastPaint="";
       const frame=now=>{
-        const x=clamp((now-at)/800,0,1);
-        if(x===1 || !motionOK()){accentNow=dest;endTint();return;}
-        if(now-prev>=32){
-          prev=now;
-          const f=x*x*(3-2*x);
-          paint(dest.map((n,i)=>Math.round(start[i]+(n-start[i])*f)));
-        }
+        const info=engine.getTransitInfo ? engine.getTransitInfo() : null;
+        if(!info || !motionOK()){paint(dest);endTint();return;}
+        const p=info.p;
+        if(!info.fast && p>=0.08 && p<0.70) docEl.setAttribute("data-mx-transit-dim","1");
+        else docEl.removeAttribute("data-mx-transit-dim");
+        const x=clamp((p-0.72)/0.27,0,1);
+        const f=x*x*(3-2*x);
+        const col=MONO_RGB.map((n,i)=>Math.round(n+(dest[i]-n)*f));
+        const key=col.join(",");
+        if(key!==lastPaint){lastPaint=key;paint(col);}
         accentFrame=requestAnimationFrame(frame);
       };
       accentFrame=requestAnimationFrame(frame);
@@ -2244,9 +2269,11 @@
       tuningInputs.forEach(syncTuning);
       const cur = profiles[prefs.body] || profiles.astra;
       const dotColor = "var(--mx-accent)";
-      modelTrigger.innerHTML =
-        '<span class="mirage-celestial-dot" style="color:' + dotColor +
-        ';background:currentColor"></span><span class="mirage-model-label">Mirage</span>';
+      if (!modelTrigger.querySelector(".mirage-model-label")) {
+        modelTrigger.innerHTML =
+          '<span class="mirage-celestial-dot" style="color:' + dotColor +
+          ';background:currentColor"></span><span class="mirage-model-label">Mirage</span>';
+      }
       modelTrigger.setAttribute("aria-label", "Mirage，开关选星台");
       if (isStandalone) {
         updateNativeLabel(cur.name + " · " + (prefs.body === "omni" ? "万象总览" : cur.spectralClass));
@@ -2577,6 +2604,7 @@
       if (engine.setFocusPull) engine.setFocusPull(drawerOpen);
       if (drawerOpen) {
         drawer.style.setProperty("--mx-int", "1");
+        engine.kickPrewarm?.(60);
         if (engine.sleeping || engine.motionHeld) stage.draw(engine.motionClock);
         else stage.start();
       } else {
@@ -2645,7 +2673,7 @@
     canvas.addEventListener("pointerdown", (e) => {
       if (!engine.atlasMode) return;
       drag = { x: e.clientX, y: e.clientY };
-      canvas.setPointerCapture(e.pointerId);
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
     });
     canvas.addEventListener("pointermove", (e) => {
       if (!drag || !engine.atlasMode) return;
@@ -2946,7 +2974,7 @@
         }
         function tick(now){
           const elapsed=Math.max(0,now-started);
-          if(elapsed>=duration || engine.cinemaActive || document.hidden){stop();return;}
+          if(elapsed>=duration || engine.cinemaActive || document.hidden || engine.getTransitInfo?.()){stop();return;}
           if(now-prev>=15){
             prev=now;
             const t=elapsed/duration*renderer.time;
@@ -2973,7 +3001,7 @@
           if(storage.getItem(mark)===key)return false;
           storage.setItem(mark,key);
         } catch {return false;}
-        if(replacing || prefs.bootIntro===false || global.MIRAGE_OPEN ||
+        if(replacing || prefs.bootIntro===false || global.MIRAGE_OPEN || global.MIRAGE_TRANSIT ||
            global.matchMedia("(prefers-reduced-motion: reduce)").matches)return false;
         if(!document.hidden)return play(false);
         const show=()=>{if(!document.hidden){stop();play(false);}};
@@ -2984,7 +3012,7 @@
       const repeat=()=>play(true);
       replay.hidden=!renderer;
       replay.addEventListener("click",repeat);
-      return {play:repeat,startOnce,destroy(){stop();replay.removeEventListener("click",repeat);}};
+      return {play:repeat,startOnce,stop,destroy(){stop();replay.removeEventListener("click",repeat);}};
     }
     const intro=createFirstLight();
     const journey=createJourney();
